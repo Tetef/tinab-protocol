@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/session.secret
+data/admin.secret
+data/notify.env
+.env
+data/uploads/
+data/backups/
+data/android/
+
+
+android/local.properties
+android/.gradle/
+android/**/build/
+android/dist/
+android/*.iml
+android/.idea/
+src/cercle/nsfw_worker/node_modules/
+src/cercle/nsfw_worker/models/age/*.caffemodel
+data/usage_cache.json
+
+# Pinned libraries, recreated by bin/vendor-deps (requirements-vendor.txt)
+vendor/
+
+# Present only during a rollback of format 2 (v2-RUNBOOK.md)
+config/format2-down
+
+# recommendations invented at run time for "Try it yourself" (swarms/council.py)
+config/try-recommendations.local.txt

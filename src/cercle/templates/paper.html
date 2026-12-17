@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{% if lang == 'fr' %}Comment ça marche · Tinab{% else %}How it works · Tinab{% endif %}{% endblock %}
+{% block description %}{% if lang == 'fr' %}Un réseau de confiance sans autorité tierce, pour se mettre d'accord sur une affirmation.{% else %}A trust network with no third-party authority, to agree on an assertion.{% endif %}{% endblock %}
+{% block body %}
+{% if lang == 'fr' %}
+{% include "paper_fr.html" %}
+{% else %}
+{% include "paper_en.html" %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{
+  "nodes": {
+    "n0": {"threshold": 3, "validators": ["n0", "n1", "n2", "n3"]},
+    "n1": {"threshold": 3, "validators": ["n0", "n1", "n2", "n3"]},
+    "n2": {"threshold": 3, "validators": ["n0", "n1", "n2", "n3"]},
+    "n3": {"threshold": 3, "validators": ["n0", "n1", "n2", "n3"]}
+  },
+  "ill_behaved": []
+}

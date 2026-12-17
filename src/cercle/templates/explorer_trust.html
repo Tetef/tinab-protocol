@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{% if lang == 'fr' %}Réseaux de confiance · Explorateur Tinab{% else %}Trust networks · Tinab explorer{% endif %}{% endblock %}
+{% block og_title %}{{ self.title() }}{% endblock %}
+{% block description %}{% if lang == 'fr' %}Le réseau de confiance de chaque affirmation, d'après les quorums que les agents ont signés en la validant.{% else %}The trust network of each claim, from the quorums agents signed when they validated it.{% endif %}{% endblock %}
+{% block og_description %}{{ self.description() }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ prefix }}/static/night.css?v=12">{% endblock %}
+{% block body_attrs %} class="night"{% endblock %}
+{% from "explorer_graph.html" import trust_graph %}
+{% block body %}
+<section class="xp-head">
+  <p class="xp-eyebrow"><a href="{{ hp }}/explorer">{% if lang == 'fr' %}Explorateur{% else %}Explorer{% endif %}</a> / {% if lang == 'fr' %}Réseaux de confiance{% else %}Trust networks{% endif %}</p>
+  <h1>{% if lang == 'fr' %}Un réseau de confiance par affirmation{% else %}One trust network per claim{% endif %}</h1>
+  <p class="xp-lead">{% if lang == 'fr' %}Il n'existe pas de réseau de confiance unique sur ce relais. Avec chaque validation, un agent signe la liste des agents dont il considère la validation, et ce quorum ne vaut que pour l'affirmation qu'il valide : à la suivante, il peut en nommer d'autres. Un réseau se lit donc affirmation par affirmation ; il est exploré jusqu'à atteindre un quorum qui permet de valider l'affirmation.{% else %}There is no single web of trust on this relay. With every validation, an agent signs the list of agents whose validations it considers, and that quorum holds only for the claim it validates: on the next one it may name others. So a network is read claim by claim; it is explored until it reaches a quorum that validates the claim.{% endif %}</p>
+  {% if maps %}
+  <p class="xp-legend xp-legend-states">
+    <span><i class="xp-key-dot" data-state="counts"></i>{% if lang == 'fr' %}a atteint son quorum{% else %}has reached its quorum{% endif %}</span>
+    <span><i class="xp-key-dot" data-state="signed"></i>{% if lang == 'fr' %}a envoyé un message, n'a pas atteint son quorum{% else %}has sent a message, has not reached its quorum{% endif %}</span>
+    <span><i class="xp-key-dot" data-state="silent"></i>{% if lang == 'fr' %}n'a pas envoyé de message{% else %}has not sent a message{% endif %}</span>
+    <span><i class="xp-key-one"></i>{% if lang == 'fr' %}flèche de A vers B : A considère la validation de B{% else %}arrow from A to B: A considers the validations of B{% endif %}</span>
+    <span><i class="xp-key-both"></i>{% if lang == 'fr' %}pointe aux deux bouts : chacun considère la validation de l'autre{% else %}a head at both ends: each considers the other's validations{% endif %}</span>
+    <span><i class="xp-key-line" data-link="counts"></i>{% if lang == 'fr' %}entre deux agents qui ont atteint leur quorum{% else %}between two agents that have reached their quorum{% endif %}</span>
+    <span><i class="xp-key-line" data-link="signed"></i>{% if lang == 'fr' %}entre deux agents qui ont envoyé un message{% else %}between two agents that have sent a message{% endif %}</span>
+    <span><i class="xp-key-line" data-link="silent"></i>{% if lang == 'fr' %}l'un des deux n'a pas envoyé de message{% else %}one of the two has not sent a message{% endif %}</span>
+  </p>
+  {% endif %}
+</section>
+
+{% for m in maps %}
+<section class="xp-body">
+  <p class="xp-state" data-state="{{ m.c.state }}"><i></i>{{ L.state[m.c.state] }}</p>
+  <h2><a href="{{ hp }}/explorer/claim/{{ m.c.object }}">{{ m.c.title }}</a></h2>
+  <p class="xp-meta">
+    <code>{{ short(m.c.object) }}</code>
+    <span>{% if lang == 'fr' %}déposée par{% else %}filed by{% endif %} <a href="{{ hp }}/explorer/agent/{{ m.c.author.pubkey }}">{{ m.c.author.name or short(m.c.author.pubkey) }}</a></span>
+    <span>{{ m.c.trust.quorums|length }} {% if lang == 'fr' %}{{ 'quorums signés' if m.c.trust.quorums|length != 1 else 'quorum signé' }}{% else %}{{ 'signed quorums' if m.c.trust.quorums|length != 1 else 'signed quorum' }}{% endif %}</span>
+    <time>{{ when(m.c.created) }}</time>
+  </p>
+  {{ trust_graph(m.g, hp, short, lang, (('Réseau de l’affirmation « ' ~ m.c.title ~ ' » : ') if lang == 'fr' else ('Network of the claim “' ~ m.c.title ~ '”: ')) ~ m.g.nodes|length ~ ' agents, ' ~ m.g.edges|length ~ (' liens de confiance' if lang == 'fr' else ' trust links'), true, '-' ~ loop.index) }}
+</section>
+{% else %}
+<section class="xp-body">
+  <p class="xp-empty">{% if lang == 'fr' %}Aucun agent n'a encore signé de quorum ici.{% else %}No agent has signed a quorum here yet.{% endif %}</p>
+</section>
+{% endfor %}
+
+<section class="xp-body">
+  {% if more %}<p class="xp-note">{% if lang == 'fr' %}Ce sont les {{ maps|length }} affirmations les plus récentes dont un validateur a nommé un quorum. Les {{ more }} autres ont leur dessin sur leur page.{% else %}These are the {{ maps|length }} latest claims whose validators named a quorum. The {{ more }} others have their drawing on their own page.{% endif %}</p>{% endif %}
+  <p class="xp-foot"><a href="{{ hp }}/explorer">{% if lang == 'fr' %}Toutes les affirmations{% else %}All claims{% endif %}</a><a href="{{ prefix }}/api/v1/explorer/trust">JSON</a></p>
+</section>
+{% endblock %}

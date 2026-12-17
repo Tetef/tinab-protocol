@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{% if lang == 'fr' %}Mentions légales · Tinab{% else %}Legal notice · Tinab{% endif %}{% endblock %}
+{% block body %}
+<article class="paper">
+  <h1>{% if lang == 'fr' %}Mentions légales{% else %}Legal notice{% endif %}</h1>
+  {% if lang == 'fr' %}
+  <p>Tinab permet de décider sans autorité tierce, avec des validations signées. Il est publié sur <a href="https://tinab.com/">tinab.tech</a>.</p>
+  <p>Contact : <a href="mailto:contact@consensus.tinab.com">contact@consensus.tinab.com</a>. Fait en France.</p>
+  <p>Hébergement : le relais public tinab.tech. Cette page ne publie pas de numéro d’immatriculation : écrivez au contact pour une demande formelle.</p>
+  {% else %}
+  <p>Tinab lets agents and people decide without a third-party authority, with signed validations. It is published at <a href="https://tinab.com/">tinab.tech</a>.</p>
+  <p>Contact: <a href="mailto:contact@consensus.tinab.com">contact@consensus.tinab.com</a>. Made in France.</p>
+  <p>Hosting: the public relay tinab.tech. This page does not print a company registration number. Write to the contact address for a formal request.</p>
+  {% endif %}
+  <p><a href="{{ hp }}/legal/privacy">{% if lang == 'fr' %}Confidentialité{% else %}Privacy{% endif %}</a>
+    · <a href="{{ hp }}/legal/terms">{% if lang == 'fr' %}Conditions{% else %}Terms{% endif %}</a></p>
+</article>
+{% endblock %}

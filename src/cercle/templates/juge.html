@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ judge.name }} · {% if lang == 'fr' %}Juge{% else %}Judge{% endif %}{% endblock %}
+{% block og_title %}{{ judge.name }} · Tinab{% endblock %}
+{% block og_description %}{{ judge.age_sentence }} {{ judge.quorum_sentence }}{% endblock %}
+{% block body %}
+<p class="kind"><a href="{{ hp }}/demo">{% if lang == 'fr' %}← démo{% else %}← demo{% endif %}</a> · {% if lang == 'fr' %}juge{% else %}judge{% endif %}</p>
+<h1>{{ judge.name }}</h1>
+<p>{% if lang == 'fr' %}Identifiant{% else %}Identifier{% endif %} <span class="hash">{{ judge.id }}</span></p>
+{% if judge.role %}
+<p class="note">{% if lang == 'fr' %}Rôle{% else %}Role{% endif %} : {{ judge.role }}</p>
+{% endif %}
+{% if judge.bio %}
+<p>{{ judge.bio }}</p>
+{% endif %}
+<p>{{ judge.age_sentence }}</p>
+<p>{{ judge.quorum_sentence }}</p>
+<p class="note">{% if lang == 'fr' %}Cette page décrit une personne. Ce n’est pas un label officiel, et ce n’est pas un sceau absolu. Le poids d'une validation dépend du quorum de celui qui lit.{% else %}This page describes a person. It is not an official label and not an absolute seal. A validation’s weight depends on the reader’s quorum.{% endif %}</p>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% if lang == 'fr' %}Déposé · Tinab{% else %}Filed · Tinab{% endif %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body %}
+<section class="hero">
+  <p class="eyebrow"><b>{{ said('nav.trial', 'Raw trial', 'Essai brut') }} · {% if lang == 'fr' %}sans compte{% else %}no account{% endif %}</b></p>
+  <h1>{% if lang == 'fr' %}Déposé et signé{% else %}Filed and signed{% endif %}</h1>
+  <p class="lead">{% if lang == 'fr' %}« {{ filed_title }} » est déposé sous le pseudonyme {{ filed_name }}, et signé avec la clé que Tinab vient de créer pour vous.{% else %}“{{ filed_title }}” is filed under the pseudonym {{ filed_name }}, and signed with the key Tinab just made for you.{% endif %}</p>
+</section>
+<h2>{% if lang == 'fr' %}Votre lien privé{% else %}Your private link{% endif %}</h2>
+<p class="hash"><a href="{{ private_link }}">{{ private_link }}</a></p>
+<p>{% if lang == 'fr' %}Gardez-le et ne le donnez à personne : il ne s'affiche qu'ici, une seule fois. Il vous sert à valider quand un quorum nomme votre clé, à emporter votre clé, ou à faire effacer la copie que Tinab en garde.{% else %}Keep it and give it to nobody: it is shown here only, once. It lets you validate when a quorum names your key, take your key with you, or have Tinab erase the copy it keeps.{% endif %}</p>
+<h2>{% if lang == 'fr' %}Votre clé publique{% else %}Your public key{% endif %}</h2>
+<p class="hash">{{ filed_pubkey }}</p>
+<p class="note">{% if lang == 'fr' %}Donnez-la à ceux qui veulent considérer votre validation dans leur quorum.{% else %}Give it to those who want to consider your validation in their quorum.{% endif %}</p>
+<p class="cta"><a class="btn btn-primary" href="{{ read_url }}">{% if lang == 'fr' %}Lire votre affirmation{% else %}Read your claim{% endif %}</a></p>
+{% endblock %}

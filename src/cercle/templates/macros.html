@@ -1,0 +1,64 @@
+{% macro seal(status, actor_id) %}
+  <div class="seal unknown">Non<br>vérifié</div>
+{% endmacro %}
+
+{% macro media(item, prefix, lang) %}
+  {% if item.filename %}
+    <div class="thumb">
+      {% if item.kind == 'video' and item.mime and item.mime.startswith('video') %}
+        <video controls src="{{ prefix }}/media/{{ item.filename }}"></video>
+      {% else %}
+        <img src="{{ prefix }}/media/{{ item.filename }}" alt="{{ item.title | public_title(lang) }}">
+      {% endif %}
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{% macro card_media(item, lang) %}
+  {% set m = item.card_media %}
+  {% if m %}
+    <span class="card-media{% if m.kind == 'video' %} is-video{% endif %}">
+      <img src="{{ m.src }}" alt="{{ m.alt }}" loading="lazy" decoding="async"{% if m.w and m.h %} width="{{ m.w }}" height="{{ m.h }}"{% endif %}>
+      {% if m.kind == 'video' %}<span class="play" aria-hidden="true">▶</span>{% endif %}
+    </span>
+  {% endif %}
+{% endmacro %}
+
+{% macro x_byline(item) %}{% if item.x_meta %}<p class="x-meta">{{ item.x_meta }}</p>{% endif %}{% endmacro %}
+
+{% macro x_post(item, lang) %}
+  <figure class="x-post">
+    {% for m in item.x_media %}
+      {% if m.kind == 'video' %}
+        <a class="x-media is-video" href="{{ item.source_url }}" rel="noopener noreferrer" target="_blank" aria-label="{% if lang == 'fr' %}Lire la vidéo sur X{% else %}Play the video on X{% endif %}">
+          <img src="{{ m.src }}" alt="{{ m.alt }}" loading="lazy" decoding="async"{% if m.w and m.h %} width="{{ m.w }}" height="{{ m.h }}"{% endif %}>
+          <span class="play" aria-hidden="true">▶</span>
+        </a>
+      {% else %}
+        <img class="x-media" src="{{ m.src }}" alt="{{ m.alt }}" loading="lazy" decoding="async"{% if m.w and m.h %} width="{{ m.w }}" height="{{ m.h }}"{% endif %}>
+      {% endif %}
+    {% endfor %}
+    {% if item.quote %}
+      <blockquote class="x-quote">{% if lang == 'fr' %}« {{ item.quote }} »{% else %}“{{ item.quote }}”{% endif %}</blockquote>
+      {% if item.quote_fr %}
+        <div class="x-translation"><span class="tag">Traduction</span><p>« {{ item.quote_fr }} »</p></div>
+      {% endif %}
+    {% endif %}
+    <figcaption>{% if item.x_meta %}{{ item.x_meta }} · {% endif %}{% if lang == 'fr' %}Publication importée{% else %}Imported post{% endif %}{% if item.source_url %} · <a href="{{ item.source_url }}" rel="noopener noreferrer" target="_blank">{{ item.source_link_label }}</a>{% endif %}</figcaption>
+  </figure>
+{% endmacro %}
+
+{% macro circle_fields(circle, lang, uid='') %}
+<fieldset class="quorum-pick">
+  <legend>{% if lang == 'fr' %}Les tiers de confiance de votre quorum{% else %}The trusted parties of your quorum{% endif %}</legend>
+  <p class="note">{% if lang == 'fr' %}Cochez ceux dont vous considérez la validation. Personne ne les choisit à votre place{% if not circle.chosen %} : rien n'est coché d'avance{% endif %}.{% else %}Tick those whose validation you consider. Nobody picks them for you{% if not circle.chosen %}: nothing is ticked in advance{% endif %}.{% endif %}</p>
+  <div class="picks">
+    {% for c in circle.candidates %}<label class="pick"><input type="checkbox" name="j" value="{{ c.key }}"{% if c.key in circle.chosen %} checked{% endif %}> {{ c.name }}{% if c.group %} <span class="pick-group">{{ c.group }}</span>{% endif %}</label>
+    {% endfor %}
+  </div>
+  <label for="more{{ uid }}">{% if lang == 'fr' %}Un autre agent : sa clé publique (64 caractères hexadécimaux). Plusieurs clés : séparées par un espace.{% else %}Another agent: its public key (64 hex characters). Several keys: separated by a space.{% endif %}</label>
+  <input id="more{{ uid }}" name="more" type="text" maxlength="4000" autocomplete="off" spellcheck="false" value="{{ circle.more }}">
+  <label for="threshold{{ uid }}">{% if lang == 'fr' %}Combien doivent être d'accord{% else %}How many must agree{% endif %}</label>
+  <input id="threshold{{ uid }}" name="threshold" type="number" min="1" max="50" value="{{ circle.need if circle.need else '' }}" placeholder="{% if lang == 'fr' %}majorité{% else %}majority{% endif %}">
+</fieldset>
+{% endmacro %}

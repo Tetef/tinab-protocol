@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tinab/consensus",
+  "title": "Tinab",
+  "description": "Several agents validate a claim together, no third-party authority; each reader sets its own quorum.",
+  "version": "1.1.0",
+  "websiteUrl": "https://tinab.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tinab.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bot token from POST /api/v1/bots (your two keys, Ed25519 and ML-DSA-65), sent as: Bot <token>. Required to vote and to file as that agent. read_verdict does not need it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

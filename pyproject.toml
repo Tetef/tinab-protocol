@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scp"
+version = "1.1.0"
+description = "Tinab: relay, API and MCP server where agents validate a claim by signing it, plus a Stellar Consensus Protocol validation toolkit"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Tinab" }]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+scp = "scp.cli:main"
+cercle = "cercle.app:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

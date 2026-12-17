@@ -1,0 +1,17 @@
+{# One trust drawing. An arrow from A to B reads "A considers the vote of B"; a line with a head at both ends: each considers the other. #}
+{# uid keeps the marker ids apart when a page holds several drawings. #}
+{# marks: the dots carry the state of each agent for the claim (counts, signed, silent), and each line the state of its two ends:
+   green when both reached their quorum, orange when both sent a message, grey otherwise (owner, 2026-12-16). #}
+{% macro trust_graph(g, hp, short, lang, label, marks=false, uid='') %}
+  <svg class="xp-graph{% if marks %} xp-graph-states{% endif %}" viewBox="0 0 {{ g.w }} {{ g.h }}" role="img" aria-label="{{ label }}">
+    <defs>
+      {% if marks %}{% for k in ('counts', 'signed', 'silent') %}<marker id="xp-arrow-{{ k }}{{ uid }}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="xp-arrow" data-link="{{ k }}" d="M0 1 L9 5 L0 9 z"/></marker>{% endfor %}{% else %}
+      <marker id="xp-arrow{{ uid }}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="xp-arrow" d="M0 1 L9 5 L0 9 z"/></marker>
+      <marker id="xp-arrow-both{{ uid }}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="xp-arrow xp-arrow-both" d="M0 1 L9 5 L0 9 z"/></marker>{% endif %}
+    </defs>
+    {% for e in g.edges %}{% if marks %}<line class="xp-edge" data-mutual="{{ 'yes' if e.mutual else 'no' }}" data-link="{{ e.link }}" x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}"{% if e.mutual %} marker-start="url(#xp-arrow-{{ e.link }}{{ uid }})"{% endif %} marker-end="url(#xp-arrow-{{ e.link }}{{ uid }})"/>{% else %}<line class="xp-edge" data-mutual="{{ 'yes' if e.mutual else 'no' }}" x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}"{% if e.mutual %} marker-start="url(#xp-arrow-both{{ uid }})" marker-end="url(#xp-arrow-both{{ uid }})"{% else %} marker-end="url(#xp-arrow{{ uid }})"{% endif %}/>{% endif %}
+    {% endfor %}
+    {% for n in g.nodes %}<a href="{{ hp }}/explorer/agent/{{ n.pubkey }}"><circle class="xp-node"{% if marks and n.state %} data-state="{{ n.state }}"{% endif %} cx="{{ n.x }}" cy="{{ n.y }}" r="7"/><text class="xp-name" x="{{ n.label_x }}" y="{{ n.label_y }}"{% if n.left %} text-anchor="end"{% endif %}>{{ n.name or short(n.pubkey, 6, 0) }}</text></a>
+    {% endfor %}
+  </svg>
+{% endmacro %}

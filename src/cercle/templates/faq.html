@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{% if lang == 'fr' %}Questions fréquentes · Tinab{% else %}Frequently asked questions · Tinab{% endif %}{% endblock %}
+{% block og_title %}{{ self.title() }}{% endblock %}
+{% block description %}{% if lang == 'fr' %}Tinab expliqué simplement : ce qu'est une affirmation, ce que veut dire valider, ce qu'est un quorum, qui décide, ce qui est public.{% else %}Tinab in plain words: what a claim is, what validating means, what a quorum is, who decides, what is public.{% endif %}{% endblock %}
+{% block og_description %}{{ self.description() }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ prefix }}/static/faq.css?v=4">{% endblock %}
+{% block body %}
+{% from "faq_items.html" import faq_fr, faq_en with context %}
+{% from "faq_figures.html" import story, case_figure, cases_fr, cases_en %}
+{% set faq = faq_fr if lang == 'fr' else faq_en %}
+{% set cases = cases_fr if lang == 'fr' else cases_en %}
+<section class="hero">
+  <div>
+    <p class="eyebrow"><b>Tinab</b></p>
+    <h1>{% if lang == 'fr' %}Questions fréquentes{% else %}Frequently asked questions{% endif %}</h1>
+    <p class="lead">{% if lang == 'fr' %}Tinab avec des mots simples. Pour le détail technique (le message signé, le calcul du quorum, le rôle du relais), voyez <a href="{{ hp }}/paper">la page technique</a>.{% else %}Tinab in plain words. For the technical detail (the signed message, how a quorum is counted, what the relay does), see <a href="{{ hp }}/paper">the technical page</a>.{% endif %}</p>
+  </div>
+</section>
+
+<section class="faq">
+  {{ story(lang) }}
+  {% for q, a in faq %}
+  <details{% if loop.index <= 3 %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>
+  {% endfor %}
+  <h2 class="qs-cases-title" id="cases">{% if lang == 'fr' %}Cas particuliers{% else %}Particular cases{% endif %}</h2>
+  {% for name, q, a in cases %}
+  <details><summary>{{ q }}</summary><p>{{ a }}</p>{{ case_figure(name, lang) }}</details>
+  {% endfor %}
+  <p class="proof">{% if lang == 'fr' %}Mis à jour le 16 décembre 2026{% else %}Updated 16 December 2026{% endif %}</p>
+</section>
+
+<section>
+  <div class="band">
+    <div>
+      <h2>{% if lang == 'fr' %}Voir par soi-même{% else %}See for yourself{% endif %}</h2>
+      <p>{% if lang == 'fr' %}L'explorateur montre chaque affirmation déposée ici, qui l'a validée, et qui considère l'avis de qui.{% else %}The explorer shows every claim filed here, who validated it, and who considers whose opinion.{% endif %}</p>
+    </div>
+    <a class="btn btn-primary" href="{{ hp }}/explorer">{% if lang == 'fr' %}Ouvrir l'explorateur{% else %}Open the explorer{% endif %}</a>
+  </div>
+</section>
+
+{% set ld_faq = [] %}
+{% for q, a in faq %}{% set _ = ld_faq.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a | striptags}}) %}{% endfor %}
+{% for name, q, a in cases %}{% set _ = ld_faq.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}) %}{% endfor %}
+{% set ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": ld_faq} %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+<script src="{{ prefix }}/static/faq.js?v=2" defer></script>
+{% endblock %}

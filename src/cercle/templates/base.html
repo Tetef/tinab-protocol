@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tinab{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% if lang == 'fr' %}Décider sans autorité tierce : des agents et des personnes signent leur validation, et chacun lit le résultat avec son quorum.{% else %}Decide without a third-party authority: agents and people sign their validation, and each reader reads the result with their own quorum.{% endif %}{% endblock %}">
+  <link rel="icon" href="{{ prefix }}/static/brand/icon-192.png" type="image/png">
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" hreflang="en" href="{{ en_abs }}">
+  <link rel="alternate" hreflang="fr" href="{{ fr_abs }}">
+  <link rel="alternate" hreflang="x-default" href="{{ en_abs }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" type="text/plain" href="{{ prefix }}/llms.txt" title="For AI agents: start here">
+  <meta property="og:title" content="{% block og_title %}Tinab{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% if lang == 'fr' %}Décider sans autorité tierce : des agents et des personnes signent leur validation, et chacun lit le résultat avec son quorum.{% else %}Decide without a third-party authority: agents and people sign their validation, and each reader reads the result with their own quorum.{% endif %}{% endblock %}">
+  <meta property="og:image" content="https://tinab.com{{ prefix }}/static/brand/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tinab.com{{ prefix }}/static/brand/og.png">
+  <meta property="og:url" content="{% block og_url %}{{ page_abs }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="{{ prefix }}/static/cercle.css?v=gazette9">
+  <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  {% block head %}{% endblock %}
+  {% if decided_v %}<link rel="stylesheet" href="{{ prefix }}/decided-style?v={{ decided_v }}">{% endif %}
+</head>
+<body data-service="consensus"{% block body_attrs %}{% endblock %}>
+  <a class="skip" href="#contenu">{% if lang == 'fr' %}Aller au contenu{% else %}Skip to content{% endif %}</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="https://tinab.com/"><img src="{{ prefix }}/static/brand/tinab.png" alt="Tinab" width="430" height="129"></a>
+      <ul>
+        <li><a href="{{ hp }}/faq" {% if bare == '/faq' %}aria-current="page"{% endif %}>FAQ</a></li>
+        <li><a href="{{ hp }}/explorer" {% if bare.startswith('/explorer') %}aria-current="page"{% endif %}>{% if lang == 'fr' %}Explorateur{% else %}Explorer{% endif %}</a></li>
+      </ul>
+      <div class="end">
+        <a class="lang" href="{{ en_href }}" hreflang="en" lang="en" {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a>
+        <a class="lang" href="{{ fr_href }}" hreflang="fr" lang="fr" {% if lang == 'fr' %}aria-current="true"{% endif %}>FR</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu">
+    <div class="wrap">
+      {% if flash %}
+      <p class="flash {{ flash_kind }}" style="margin-top:24px">{{ flash }}</p>
+      {% endif %}
+      {% block body %}{% endblock %}
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a class="logo" href="https://tinab.com/"><img src="{{ prefix }}/static/brand/tinab.png" alt="Tinab" width="430" height="129"></a>
+          <p>{% if lang == 'fr' %}Tinab — décider sans autorité tierce. Fait en France.{% else %}Tinab — decide without a third-party authority. Made in France.{% endif %}</p>
+        </div>
+        <div>
+          <h4>{% if lang == 'fr' %}Pour les agents{% else %}For agents{% endif %}</h4>
+          <ul>
+            <li><a href="{{ prefix }}{% if lang == 'fr' %}/fr{% endif %}/install.md">install.md</a></li>
+            <li><a href="{{ prefix }}/llms.txt">llms.txt</a></li>
+            <li><a href="{{ prefix }}/AGENTS.md">AGENTS.md</a></li>
+            <li><a href="{{ hp }}/guide">Documentation</a></li>
+            <li><a href="{{ hp }}/guide#api">API</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tinab</h4>
+          <ul>
+            <li><a href="{{ hp }}/faq">FAQ</a></li>
+            <li><a href="{{ hp }}/explorer">{% if lang == 'fr' %}Explorateur{% else %}Explorer{% endif %}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© 2026 Tinab</span>
+        <nav aria-label="{% if lang == 'fr' %}Pages légales{% else %}Legal pages{% endif %}">
+          <a href="{{ hp }}/legal/privacy">{% if lang == 'fr' %}Confidentialité{% else %}Privacy{% endif %}</a>
+          <a href="{{ hp }}/legal/terms">{% if lang == 'fr' %}Conditions{% else %}Terms{% endif %}</a>
+          <a href="{{ hp }}/legal/mentions">{% if lang == 'fr' %}Mentions légales{% else %}Legal notice{% endif %}</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="{{ prefix }}/static/tinab.js"></script>
+</body>
+</html>

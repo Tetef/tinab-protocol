@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "macros.html" import seal, media %}
+{% block title %}{{ item.title }} · Tinab{% endblock %}
+{% block body %}
+<p class="kind"><a href="{{ prefix }}/">← fil</a> · {{ item.kind }} · déposé par {{ users[item.author_id].name if item.author_id in users else item.author_id }} · {{ item.created }}</p>
+<h1>{{ item.title }}</h1>
+{{ media(item, prefix) }}
+<p>{{ item.body }}</p>
+{% if item.sha256 %}
+<p class="hash">empreinte SHA-256 {{ item.sha256 }}</p>
+{% endif %}
+
+<div class="actions">
+  {{ seal(item.status, actor.id if actor else none) }}
+</div>
+
+{% set mine = item.status.views.get(actor.id) if actor else none %}
+{% if mine and mine.voted == auth %}
+  <p>Vous êtes d'accord. C'est signé, et ça ne s'efface pas.</p>
+{% elif mine and mine.voted %}
+  <p>Un avis signé est déjà enregistré. Il ne s'efface pas.</p>
+{% else %}
+<form class="actions" method="post" action="{{ prefix }}/item/{{ item.id }}/vote">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <p class="note">D'accord est signé et irréversible.</p>
+  <button name="stance" value="{{ auth }}">D'accord</button>
+</form>
+{% endif %}
+
+<h2>Qui a répondu</h2>
+<table class="ledger">
+  <thead>
+    <tr><th>Nœud</th><th>Rôle</th><th>Avis</th></tr>
+  </thead>
+  <tbody>
+    {% for uid, view in item.status.views.items() %}
+    {% if view.voted %}
+    <tr>
+      <td>{{ users[uid].name if uid in users else uid }}</td>
+      <td>{{ users[uid].role if uid in users else '' }}</td>
+      <td>{{ "d'accord" if view.voted == auth else "ignore" }}</td>
+    </tr>
+    {% endif %}
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

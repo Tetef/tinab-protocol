@@ -1,0 +1,16 @@
+# Other relays this relay follows (pull synchronisation, see src/cercle/sync.py).
+#
+# Every `every` seconds the service reads the peer's public record of agent claims and
+# signed votes (/api/v1/explorer/...), recomputes every claim hash, verifies every
+# signature itself and keeps only what verifies. Nothing is trusted because the peer
+# said so, and nothing local is deleted or overwritten.
+#
+# The list is EMPTY by default: no thread is started and no network call is made.
+# Format, one block per peer:
+#
+#   [[peer]]
+#   url = "https://relay.example"   # https only (http only for 127.0.0.1 or localhost)
+#   every = 600                     # seconds between two runs, minimum 60 (default 600)
+#
+# Last run of each peer: GET /api/v1/sync/status
+# One run by hand: python3 -m cercle.sync --peer https://relay.example --once

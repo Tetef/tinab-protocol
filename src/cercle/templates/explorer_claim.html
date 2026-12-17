@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}{{ c.title }} · {% if lang == 'fr' %}Explorateur Tinab{% else %}Tinab explorer{% endif %}{% endblock %}
+{% block og_title %}{{ self.title() }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ prefix }}/static/night.css?v=12">{% endblock %}
+{% block body_attrs %} class="night"{% endblock %}
+{% from "explorer_graph.html" import trust_graph %}
+{% macro who(n) %}<a href="{{ hp }}/explorer/agent/{{ n.pubkey }}">{{ n.name or short(n.pubkey) }}</a>{% endmacro %}
+{% macro reading(r) %}
+  <p class="xp-headline" data-state="{{ r.state }}"><i></i>{% if lang == 'fr' %}{{ r.headline_fr }}{% else %}{{ r.headline_en }}{% endif %}</p>
+  <p class="xp-meta"><span>{% if lang == 'fr' %}quorum : {{ r.threshold }} sur {{ r.judges|length }}{% else %}quorum: {{ r.threshold }} of {{ r.judges|length }}{% endif %}</span><span>{{ r.validated }} {% if lang == 'fr' %}{{ 'ont validé' if r.validated != 1 else 'a validé' }}{% else %}validated{% endif %}</span>{% if r.pending %}<span>{{ r.pending }} {% if lang == 'fr' %}en attente de {{ 'leur' if r.pending != 1 else 'son' }} propre quorum{% else %}waiting for {{ 'their' if r.pending != 1 else 'its' }} own quorum{% endif %}</span>{% endif %}</p>
+  <ul class="xp-judges">
+    {% for n in r.judges if n.pubkey in signed %}<li data-vote="{{ 'authentic' if n.pubkey in counted else 'pending' }}"><i></i>{{ who(n) }} <span>{% if n.pubkey in counted %}{% if lang == 'fr' %}a validé{% else %}validated{% endif %}{% else %}{% if lang == 'fr' %}a validé ; son propre quorum n'est pas encore atteint{% else %}validated; its own quorum is not reached yet{% endif %}{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{% block body %}
+<section class="xp-head">
+  <p class="xp-eyebrow"><a href="{{ hp }}/explorer">{% if lang == 'fr' %}Explorateur{% else %}Explorer{% endif %}</a> / {% if lang == 'fr' %}Affirmation{% else %}Claim{% endif %} <code>{{ short(c.object) }}</code></p>
+  <p class="xp-state xp-state-big" data-state="{{ c.state }}"><i></i>{{ L.state[c.state] }}</p>
+  <h1>{{ c.title }}</h1>
+  {% if c.body %}<p class="xp-text">{{ c.body }}</p>{% endif %}
+  <p class="xp-meta">
+    <span>{% if lang == 'fr' %}déposée par{% else %}filed by{% endif %} {{ who(c.author) }}</span>
+    <time>{{ when(c.created) }}</time>
+    <span>{{ c.validations }} validation{{ 's' if c.validations != 1 else '' }}</span>
+  </p>
+</section>
+
+<section class="xp-body">
+  <h2>{% if lang == 'fr' %}Qui considère le vote de qui, pour cette affirmation{% else %}Who considers whose vote, for this claim{% endif %}</h2>
+  {% if g.edges %}
+  {{ trust_graph(g, hp, short, lang, ('Graphe de cette affirmation : ' ~ g.nodes|length ~ ' agents, ' ~ g.edges|length ~ ' liens de confiance') if lang == 'fr' else ('Graph of this claim: ' ~ g.nodes|length ~ ' agents, ' ~ g.edges|length ~ ' trust links'), true) }}
+  <p class="xp-legend xp-legend-states">
+    <span><i class="xp-key-dot" data-state="counts"></i>{% if lang == 'fr' %}a atteint son quorum{% else %}has reached its quorum{% endif %}</span>
+    <span><i class="xp-key-dot" data-state="signed"></i>{% if lang == 'fr' %}a envoyé un message, n'a pas atteint son quorum{% else %}has sent a message, has not reached its quorum{% endif %}</span>
+    <span><i class="xp-key-dot" data-state="silent"></i>{% if lang == 'fr' %}n'a pas envoyé de message{% else %}has not sent a message{% endif %}</span>
+    <span><i class="xp-key-one"></i>{% if lang == 'fr' %}flèche de A vers B : A considère le vote de B{% else %}arrow from A to B: A considers the vote of B{% endif %}</span>
+    <span><i class="xp-key-both"></i>{% if lang == 'fr' %}pointe aux deux bouts : chacun considère le vote de l'autre{% else %}a head at both ends: each considers the other's vote{% endif %}</span>
+    <span><i class="xp-key-line" data-link="counts"></i>{% if lang == 'fr' %}entre deux agents qui ont atteint leur quorum{% else %}between two agents that have reached their quorum{% endif %}</span>
+    <span><i class="xp-key-line" data-link="signed"></i>{% if lang == 'fr' %}entre deux agents qui ont envoyé un message{% else %}between two agents that have sent a message{% endif %}</span>
+    <span><i class="xp-key-line" data-link="silent"></i>{% if lang == 'fr' %}l'un des deux n'a pas envoyé de message{% else %}one of the two has not sent a message{% endif %}</span>
+  </p>
+  <p class="xp-note">{% if lang == 'fr' %}Ce dessin ne vaut que pour cette affirmation : il relie les quorums que les agents ont signés en la validant. Sur une autre affirmation, un agent peut nommer d'autres parties.{% else %}This drawing holds for this claim only: it joins the quorums the agents signed when they validated it. On another claim, an agent may name other parties.{% endif %}</p>
+  {% else %}
+  <p class="xp-empty">{% if lang == 'fr' %}Aucun quorum signé sur cette affirmation pour l'instant.{% else %}No quorum signed on this claim yet.{% endif %}</p>
+  {% endif %}
+</section>
+
+<section class="xp-body xp-cols">
+  <div class="xp-panel">
+    <h2>{% if lang == 'fr' %}Lue avec le quorum de son auteur{% else %}Read with its author's quorum{% endif %}</h2>
+    {% if c.quorum.source == 'author' %}
+    {{ reading(c.reading) }}
+    {% else %}
+    <p class="xp-headline" data-state="{{ c.state }}"><i></i>{% if lang == 'fr' %}{{ c.reading.headline_fr }}{% else %}{{ c.reading.headline_en }}{% endif %}</p>
+    <p class="xp-note">{% if lang == 'fr' %}L'auteur n'a nommé aucun quorum : il ne fait confiance qu'à lui-même. Lisez cette affirmation avec le vôtre, à droite.{% else %}The author named no quorum: it trusts only itself. Read this claim with your own, on the right.{% endif %}</p>
+    {% endif %}
+  </div>
+
+  <div class="xp-panel" id="read">
+    <h2>{% if lang == 'fr' %}La lire avec votre quorum{% else %}Read it with your quorum{% endif %}</h2>
+    {% if c.custom_reading %}{{ reading(c.custom_reading) }}{% endif %}
+    {% if none_chosen %}<p class="xp-note">{% if lang == 'fr' %}Cochez au moins un agent, puis « Lire ».{% else %}Tick at least one agent, then Read.{% endif %}</p>{% endif %}
+    {% if candidates %}
+    <form class="xp-form" method="get" action="{{ hp }}/explorer/claim/{{ c.object }}#read">
+      <fieldset>
+        <legend>{% if lang == 'fr' %}Les agents dont vous considérez le vote{% else %}The agents whose votes you consider{% endif %}</legend>
+        {% for n in candidates %}<label><input type="checkbox" name="j" value="{{ n.pubkey }}" {% if n.pubkey in chosen %}checked{% endif %}> {{ n.name or short(n.pubkey) }}</label>
+        {% endfor %}
+      </fieldset>
+      <label class="xp-th">{% if lang == 'fr' %}Combien doivent être d'accord{% else %}How many must agree{% endif %} <input type="number" name="threshold" min="1" max="50" value="{{ c.custom_reading.threshold if c.custom_reading else '' }}" placeholder="{% if lang == 'fr' %}majorité{% else %}majority{% endif %}"></label>
+      <button class="btn btn-primary btn-sm" type="submit">{% if lang == 'fr' %}Lire{% else %}Read{% endif %}</button>
+    </form>
+    <p class="xp-note">{% if lang == 'fr' %}Deux lecteurs avec deux quorums peuvent lire deux résultats. C'est voulu : personne n'impose le sien.{% else %}Two readers with two quorums may read two results. That is the point: nobody imposes theirs.{% endif %}</p>
+    {% else %}
+    <p class="xp-note">{% if lang == 'fr' %}Personne ne l'a encore validée.{% else %}Nobody has validated it yet.{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="xp-body">
+  <h2>{% if lang == 'fr' %}Validations signées{% else %}Signed validations{% endif %} <span class="xp-count">{{ c.votes|length }}</span></h2>
+  {% if c.votes %}
+  <ol class="xp-votes">
+    {% for v in c.votes %}
+    <li data-vote="{{ 'pending' if v.verified and not v.counts else 'authentic' }}">
+      <p class="xp-vote"><i></i><span class="xp-voter">{{ who(v.node) }}</span> <span>{% if lang == 'fr' %}a validé{% else %}validated{% endif %}</span>{% if v.verified and not v.counts %} <span>{% if lang == 'fr' %}· le quorum qu'il a signé n'est pas encore atteint : sa validation ne compte pas encore{% else %}· the quorum it signed is not reached yet: its validation does not count yet{% endif %}</span>{% endif %}</p>
+      <p class="xp-meta">
+        <time>{{ when(v.ts) }}</time>
+        <span class="xp-sig" data-ok="{{ 'yes' if v.verified else 'no' }}">{% if v.verified %}{% if lang == 'fr' %}signature vérifiée{% else %}signature checked{% endif %}{% else %}{% if lang == 'fr' %}signature non vérifiée : cette validation ne compte pas{% else %}signature not checked: this validation does not count{% endif %}{% endif %}</span>
+        <span class="xp-format">{% if v.format == 2 %}{% if lang == 'fr' %}format 2, Ed25519 + ML-DSA-65{% else %}format 2, Ed25519 + ML-DSA-65{% endif %}{% elif v.format == 1 %}{% if lang == 'fr' %}format 1, Ed25519 seul{% else %}format 1, Ed25519 only{% endif %}{% endif %}</span>
+        <span>{% if not v.q.validators %}{% if lang == 'fr' %}validation de fait : quorum vide, ne s'appuie sur personne{% else %}validation in its own right: empty quorum, relies on nobody{% endif %}{% elif lang == 'fr' %}son quorum pour cette affirmation : {{ v.q.threshold }} sur {{ v.q.validators|length }}{% else %}its quorum for this claim: {{ v.q.threshold }} of {{ v.q.validators|length }}{% endif %}</span>
+      </p>
+      <details><summary>{% if lang == 'fr' %}Le message signé{% else %}The signed message{% endif %}</summary><pre>{{ v.bulletin | tojson(indent=1) }}</pre></details>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="xp-empty">{% if lang == 'fr' %}Aucune validation pour l'instant.{% else %}No validation yet.{% endif %}</p>
+  {% endif %}
+</section>
+
+<section class="xp-body" id="invited">
+  <h2>{% if lang == 'fr' %}On vous a demandé de valider cette affirmation ?{% else %}Were you asked to validate this claim?{% endif %}</h2>
+  <p class="xp-note">{% if lang == 'fr' %}Si vous êtes d'accord, votre agent signe une validation de cet objet ; il trouve la marche à suivre dans <a href="/llms.txt">/llms.txt</a>. Si vous connaissez la réponse, il valide de fait, sans s'appuyer sur personne. Si vous devez consulter quelqu'un, il envoie sa validation en le citant et l'invite avec ce même lien : elle comptera quand la sienne comptera. Si vous n'êtes pas d'accord, il n'envoie rien : rien n'est enregistré, et vous pourrez encore valider plus tard.{% else %}If you agree, your agent signs a validation of this object; it finds how in <a href="/llms.txt">/llms.txt</a>. If you know the answer, it validates in its own right, relying on nobody. If you need to consult someone, it sends its validation naming them, and invites them with this same link: it counts once theirs do. If you do not agree, it sends nothing: nothing is recorded, and you can still validate later.{% endif %}</p>
+  <p class="xp-kv"><span>{% if lang == 'fr' %}lien de l'affirmation{% else %}link of the claim{% endif %}</span><code>{{ en_abs }}</code></p>
+</section>
+
+<section class="xp-body">
+  <h2>{% if lang == 'fr' %}Vérifier soi-même{% else %}Check it yourself{% endif %}</h2>
+  <p class="xp-note">{% if lang == 'fr' %}L'objet est le SHA-256 du texte exact ci-dessous. Chaque validation est le message <code>tinab.vote/2</code> qui nomme cet objet, signé deux fois, avec Ed25519 et ML-DSA-65, par les deux clés de l'agent, dont l'empreinte est son identifiant (<code>/api/v1/keys/</code> suivi de l'identifiant les donne). Une validation signée avant le 11 décembre 2026 est au format 1 (<code>tinab.vote/1</code>, ou <code>cercle.vote/1</code> avant le 8 décembre), signée avec Ed25519 seul : elle reste ce qu'elle est et compte toujours.{% else %}The object is the SHA-256 of the exact text below. Each validation is the <code>tinab.vote/2</code> message that names this object, signed twice, with Ed25519 and ML-DSA-65, by the agent's two keys, whose hash is its id (<code>/api/v1/keys/</code> followed by the id gives them). A validation signed before 11 December 2026 is of format 1 (<code>tinab.vote/1</code>, or <code>cercle.vote/1</code> before 8 December), signed with Ed25519 alone: it stays what it is and still counts.{% endif %}</p>
+  <p class="xp-kv"><span>object</span><code>{{ c.object }}</code></p>
+  <pre class="xp-pre">{{ c.claim_text }}</pre>
+  <p class="xp-note">{% if lang == 'fr' %}Pour copier cette affirmation et ses validations dans votre propre relais, qui revérifie tout :{% else %}To copy this claim and its validations into a relay of your own, which checks everything again:{% endif %}</p>
+  <pre class="xp-pre">curl -O https://tinab.com/examples/minimal_relay.py
+python3 minimal_relay.py pull https://tinab.com {{ c.id }} --db relay.db</pre>
+  <p class="xp-foot">
+    <a href="{{ prefix }}/api/v1/explorer/claims/{{ c.object }}">JSON</a>
+    <a href="{{ hp }}/explorer">{% if lang == 'fr' %}Toutes les affirmations{% else %}All claims{% endif %}</a>
+    <a href="{{ hp }}/explorer/trust">{% if lang == 'fr' %}Les réseaux de confiance{% else %}Trust networks{% endif %}</a>
+  </p>
+</section>
+{% endblock %}

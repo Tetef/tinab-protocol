@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Confiance · Tinab{% endblock %}
+{% block body %}
+<h1>Votre quorum</h1>
+<p>Vous n’êtes convaincu que lorsqu’un de vos <em>slices</em> est d’accord —
+  et un quorum du réseau est un ensemble qui contient un slice de chacun
+  de ses membres. Choisissez des gens dont la défaillance
+  ne doit pas emporter tout le réseau.</p>
+
+{% if actor %}
+<form method="post" action="{{ prefix }}/trust">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="threshold">Seuil (combien de personnes de confiance, vous compris)</label>
+  <input id="threshold" name="threshold" type="number" min="1" max="{{ people|length }}" value="{{ actor.threshold }}">
+  <p>Membres de vos slices :</p>
+  <div class="checks">
+    {% for p in people %}
+    <label>
+      <input type="checkbox" name="trusted" value="{{ p.id }}"
+        {% if p.id in actor.trusted %}checked{% endif %}
+        {% if p.id == actor.id %}disabled{% endif %}>
+      {{ p.name }} <em>({{ p.role }})</em>
+    </label>
+    {% endfor %}
+  </div>
+  <input type="hidden" name="trusted" value="{{ actor.id }}">
+  <div class="actions"><button type="submit">Enregistrer ma slice</button></div>
+</form>
+{% endif %}
+
+<h2>Le réseau tel qu’il est</h2>
+<p>{{ n_nodes }} nœuds ·
+  intersection des quorums :
+  <strong>{% if has_intersection is none %}analyse incomplète{% elif has_intersection %}oui{% else %}non — la sûreté n’est pas garantie{% endif %}</strong>
+</p>
+<pre class="report">{{ report_text }}</pre>
+{% endblock %}

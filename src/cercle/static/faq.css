@@ -1,0 +1,65 @@
+/* Drawings of the FAQ: the animated story of a quorum, and the particular cases. Colours and fonts are the site's own variables. */
+.qs{margin:0 0 var(--s-7);padding:0}
+.qs-title{font-size:1.9rem;margin:0 0 var(--s-5)}
+.qs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.qs .qs-svg{background:none;width:100%;min-width:19rem;max-width:38rem;height:auto;display:block}
+.qs .qs-case{min-width:21rem;max-width:34rem}
+.qs-fig{margin:0 0 var(--s-5);overflow-x:auto}
+
+.qs-dot{fill:var(--bg);stroke:#BDB4A7;stroke-width:1.5;transition:fill .5s,stroke .5s}
+.qs-id{font:600 17px/1 var(--font);fill:#9A9085;transition:fill .5s}
+.qs-case .qs-id{font-size:14px}
+.qs-th{font:500 12.5px/1 var(--mono);fill:var(--ink-2);opacity:0;transition:opacity .5s}
+.qs-halo{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:0}
+.qs-n.is-on .qs-dot{stroke:var(--ink)}
+.qs-n.is-on .qs-id{fill:var(--ink)}
+.qs-n.is-on .qs-th{opacity:1}
+.qs-n.is-ok .qs-dot{fill:var(--accent);stroke:var(--accent)}
+.qs-n.is-ok .qs-id{fill:var(--accent-ink)}
+.qs-n.is-out .qs-dot{stroke-dasharray:3 4}
+.qs-n.is-now .qs-halo{animation:qs-pulse 1.5s ease-out 2}
+.qs-n.is-ok.is-now .qs-halo{stroke:var(--accent)}
+@keyframes qs-pulse{0%{opacity:.55;transform:scale(.86)}100%{opacity:0;transform:scale(1.18)}}
+.qs-halo{transform-box:fill-box;transform-origin:center}
+
+.qs-e{color:var(--ink);opacity:0;transition:opacity .45s,color .5s}
+.qs-e line{stroke:currentColor;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease-out}
+.qs-e path{fill:currentColor;opacity:0;transition:opacity .3s .5s}
+.qs-e.is-on{opacity:1}
+.qs-e.is-on line{stroke-dashoffset:0}
+.qs-e.is-on path{opacity:1}
+.qs-e.is-ok{color:var(--accent)}
+.qs-e.is-ok line{stroke-width:2}
+.qs-e.is-off{color:#BDB4A7}
+.qs-e.is-off line,.qs-e.is-weak line{stroke-dasharray:.03 .04}
+
+.qs-claim{opacity:0;transition:opacity .5s}
+.qs-claim.is-on{opacity:1}
+.qs-claim rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;transition:fill .5s,stroke .5s}
+.qs-claim text{font:500 13px/1 var(--font);fill:var(--ink);transition:opacity .4s,fill .5s}
+.qs-claim .qs-claim-b{opacity:0}
+.qs-claim.is-ok rect{fill:var(--accent);stroke:var(--accent)}
+.qs-claim.is-ok .qs-claim-a{opacity:0}
+.qs-claim.is-ok .qs-claim-b{opacity:1;fill:var(--accent-ink)}
+
+.qs-tag{font:500 14px/1 var(--font);fill:var(--ink-2)}
+.qs-tag.is-ok{fill:var(--accent);font-weight:600}
+.qs-tag.is-small{font-size:12px;fill:var(--muted)}
+
+.qs figcaption{margin-top:var(--s-4)}
+.qs-cap{font-size:1.0625rem;color:var(--ink);max-width:62ch;min-height:7.5em;margin:0}
+.qs-list{margin:0;padding-left:1.4em;color:var(--ink-2);max-width:68ch;display:grid;gap:var(--s-2)}
+.qs.is-live .qs-list{display:none}
+.qs-ctl{display:flex;align-items:center;gap:var(--s-3);margin:var(--s-3) 0 0;font-size:var(--fs-small);color:var(--muted)}
+.qs-ctl[hidden],.qs-cap[hidden]{display:none}
+.qs-ctl button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font:500 .9375rem var(--font);cursor:pointer;padding:0 var(--s-4)}
+.qs-ctl button:hover{border-color:var(--ink)}
+.qs-count{font-family:var(--mono);min-width:4.2em;text-align:center}
+@media(min-width:960px){
+ .qs[data-qs]{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,1fr);column-gap:var(--s-7);align-items:center}
+ .qs[data-qs] .qs-title{grid-column:1/-1}
+ .qs[data-qs] figcaption{margin-top:0}
+ .qs[data-qs] .qs-cap{font-size:1.1875rem;line-height:1.45;min-height:11.6em}
+}
+.qs-cases-title{font-size:1.9rem;margin:var(--s-8) 0 var(--s-4)}
+@media(prefers-reduced-motion:reduce){.qs-e line{stroke-dashoffset:0}}

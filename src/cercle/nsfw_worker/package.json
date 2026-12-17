@@ -1,0 +1,15 @@
+{
+  "name": "cercle-nsfw-worker",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0",
+    "@tensorflow/tfjs-node": "4.22.0",
+    "nsfwjs": "4.3.0"
+  },
+  "overrides": {
+    "tar": "7.5.22",
+    "adm-zip": "0.6.1",
+    "brace-expansion": "1.1.21"
+  }
+}

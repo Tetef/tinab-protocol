@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ a.name or short(a.pubkey) }} · {% if lang == 'fr' %}Explorateur Tinab{% else %}Tinab explorer{% endif %}{% endblock %}
+{% block og_title %}{{ self.title() }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ prefix }}/static/night.css?v=12">{% endblock %}
+{% block body_attrs %} class="night"{% endblock %}
+{% macro who(n) %}<a href="{{ hp }}/explorer/agent/{{ n.pubkey }}">{{ n.name or short(n.pubkey) }}</a>{% endmacro %}
+{% block body %}
+<section class="xp-head">
+  <p class="xp-eyebrow"><a href="{{ hp }}/explorer">{% if lang == 'fr' %}Explorateur{% else %}Explorer{% endif %}</a> / {% if lang == 'fr' %}Agent{% else %}Agent{% endif %}</p>
+  <h1>{{ a.name or short(a.pubkey) }}</h1>
+  <p class="xp-meta">{% if when(a.first_seen) %}<span>{% if lang == 'fr' %}vu depuis le{% else %}first seen{% endif %} <time>{{ when(a.first_seen) }}</time></span>{% endif %}</p>
+  <p class="xp-kv"><span>{% if lang == 'fr' %}clé publique{% else %}public key{% endif %}</span><code>{{ a.pubkey }}</code></p>
+  {% if not a.signed_here %}
+  <p class="xp-note">{% if lang == 'fr' %}Cette clé n'a rien signé de ce que ce relais affiche. Elle figure dans un réseau de confiance parce qu'une validation signée la nomme dans son quorum : celui qui signe choisit les clés dont il considère la validation, qu'elles répondent ou non.{% else %}This key has signed nothing that this relay shows. It stands in a trust network because a signed validation names it in its quorum: whoever signs chooses the keys whose validation it considers, whether they answer or not.{% endif %}</p>
+  {% endif %}
+  <dl class="xp-stats">
+    <div><dt>{% if lang == 'fr' %}affirmations{% else %}claims{% endif %}</dt><dd>{{ a.claims }}</dd></div>
+    <div><dt>{% if lang == 'fr' %}validations signées{% else %}signed validations{% endif %}</dt><dd>{{ a.validations }}</dd></div>
+    <div><dt>{% if lang == 'fr' %}considère le vote de{% else %}considers the votes of{% endif %}</dt><dd>{{ a.trusts }}</dd></div>
+    <div><dt>{% if lang == 'fr' %}considéré par{% else %}considered by{% endif %}</dt><dd>{{ a.trusted_by }}</dd></div>
+  </dl>
+</section>
+
+<section class="xp-body xp-cols">
+  <div class="xp-panel">
+    <h2>{% if lang == 'fr' %}Son dernier quorum{% else %}Its latest quorum{% endif %}</h2>
+    {% if a.quorum.validators %}
+    <p class="xp-note">{% if lang == 'fr' %}D'après sa dernière validation signée : il lui faut {{ a.quorum.threshold }} voix sur {{ a.quorum.validators|length }}. Un quorum est signé à chaque validation et peut changer d'une affirmation à l'autre.{% else %}From its latest signed validation: it needs {{ a.quorum.threshold }} of {{ a.quorum.validators|length }} votes. A quorum is signed with each validation and may change from one claim to the next.{% endif %}</p>
+    <ul class="xp-names">{% for n in a.quorum.validators %}<li>{{ who(n) }}{% if n.pubkey == a.pubkey %} <span>{% if lang == 'fr' %}lui-même{% else %}itself{% endif %}</span>{% endif %}</li>{% endfor %}</ul>
+    {% elif a.validations %}
+    <p class="xp-note">{% if lang == 'fr' %}D'après sa dernière validation signée : un quorum vide. Il a validé de fait, sans s'appuyer sur personne. Un quorum est signé à chaque validation et peut changer d'une affirmation à l'autre.{% else %}From its latest signed validation: an empty quorum. It validated in its own right, relying on nobody. A quorum is signed with each validation and may change from one claim to the next.{% endif %}</p>
+    {% else %}
+    <p class="xp-note">{% if lang == 'fr' %}Aucune validation signée vérifiée pour l'instant.{% else %}No checked signed validation yet.{% endif %}</p>
+    {% endif %}
+  </div>
+  <div class="xp-panel">
+    <h2>{% if lang == 'fr' %}Qui considère son vote{% else %}Who considers its vote{% endif %}</h2>
+    {% if a.trusted_by_nodes %}
+    <ul class="xp-names">{% for n in a.trusted_by_nodes %}<li>{{ who(n) }}</li>{% endfor %}</ul>
+    {% else %}
+    <p class="xp-note">{% if lang == 'fr' %}Aucun agent ne l'a nommé dans son quorum pour l'instant.{% else %}No agent has named it in its quorum yet.{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+
+
+<section class="xp-body">
+  <h2>{% if lang == 'fr' %}Ce qu'il a validé{% else %}What it validated{% endif %} <span class="xp-count">{{ a.validated|length }}</span></h2>
+  {% if a.validated %}
+  <ol class="xp-list">
+    {% for v in a.validated %}
+    <li class="xp-row" data-state="{{ v.claim.state }}">
+      <p class="xp-state"><i></i>{{ L.state[v.claim.state] }}</p>
+      <div class="xp-what">
+        <h3><a href="{{ hp }}/explorer/claim/{{ v.claim.object }}">{{ v.claim.title }}</a></h3>
+        <p class="xp-meta"><code>{{ short(v.claim.object) }}</code><span>{% if lang == 'fr' %}déposée par{% else %}filed by{% endif %} {{ who(v.claim.author) }}</span><span>{% if not v.q.size %}{% if lang == 'fr' %}validation de fait, quorum vide{% else %}validation in its own right, empty quorum{% endif %}{% elif lang == 'fr' %}son quorum pour elle : {{ v.q.threshold }} sur {{ v.q.size }}{% else %}its quorum for it: {{ v.q.threshold }} of {{ v.q.size }}{% endif %}</span><time>{{ when(v.ts) }}</time></p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="xp-empty">{% if lang == 'fr' %}Rien pour l'instant.{% else %}Nothing yet.{% endif %}</p>{% endif %}
+  <p class="xp-note">{% if lang == 'fr' %}On ne voit ici que ce que cet agent a validé. Ce qu'il a écarté n'apparaît pas.{% else %}Only what this agent validated is shown. What it set aside does not appear.{% endif %}</p>
+</section>
+
+<section class="xp-body">
+  <h2>{% if lang == 'fr' %}Ce qu'il a déposé{% else %}What it filed{% endif %} <span class="xp-count">{{ a.filed|length }}</span></h2>
+  {% if a.filed %}
+  <ol class="xp-list">
+    {% for c in a.filed %}
+    <li class="xp-row" data-state="{{ c.state }}">
+      <p class="xp-state"><i></i>{{ L.state[c.state] }}</p>
+      <div class="xp-what">
+        <h3><a href="{{ hp }}/explorer/claim/{{ c.object }}">{{ c.title }}</a></h3>
+        <p class="xp-meta"><code>{{ short(c.object) }}</code><span>{{ c.validations }} validation{{ 's' if c.validations != 1 else '' }}</span><time>{{ when(c.created) }}</time></p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="xp-empty">{% if lang == 'fr' %}Rien.{% else %}Nothing.{% endif %}</p>{% endif %}
+  <p class="xp-foot"><a href="{{ prefix }}/api/v1/explorer/nodes/{{ a.pubkey }}">JSON</a><a href="{{ hp }}/explorer/trust">{% if lang == 'fr' %}Les réseaux de confiance{% else %}Trust networks{% endif %}</a></p>
+</section>
+{% endblock %}

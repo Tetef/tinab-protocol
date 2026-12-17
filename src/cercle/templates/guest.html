@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{% if lang == 'fr' %}On vous demande de valider · Tinab{% else %}You are asked to validate · Tinab{% endif %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="{{ prefix }}/static/guest.css?v=1">{% endblock %}
+{% block body %}
+<section class="hero guest"
+  id="guest"
+  data-api="{{ prefix }}/api/v1/guest"
+{% if lang == 'fr' %}
+  data-t-asks="vous demande de valider"
+  data-t-validate="Je valide"
+  data-t-done="Validé ✓"
+  data-t-see="Voir l’affirmation et ses validations"
+  data-t-none="Rien ne vous est demandé pour le moment. Gardez ce lien : il resservira pour la prochaine demande."
+  data-t-bad="Ce lien n’est pas reconnu. Demandez-en un nouveau à la personne ou à l’agent qui vous a invité."
+  data-t-nolink="Ouvrez le lien entier que vous avez reçu : il se termine par un code après le signe #."
+  data-t-busy="Trop de demandes pour le moment. Réessayez dans quelques minutes."
+  data-t-fail="La validation n’a pas été enregistrée. Réessayez."
+  data-t-follows="Votre validation suit désormais votre propre clé : validez avec elle, celle-ci suivra."
+  data-t-erased="Tinab n’a plus votre clé : c’est à vous de signer avec elle."
+  data-t-key-erased="Tinab a effacé sa copie. C’est la dernière fois que cette clé s’affiche : gardez-la."
+  data-t-key-kept="Tinab garde sa copie : ce lien continue de valider."
+  data-t-key-gone="Tinab a déjà effacé sa copie de cette clé."
+  data-t-confirm="Effacer la copie de Tinab ? Ce lien ne validera plus : vous seul pourrez signer, avec la clé qui va s’afficher."
+  data-t-pub="Clé publique"
+  data-t-priv="Clé privée (ne la donnez à personne)"
+  data-t-own-eyebrow="Votre clé"
+  data-t-own-title="Votre lien privé"
+  data-t-own-lead="Quand un quorum nomme votre clé, ce qu’on vous demande de valider apparaît ici. Si vous êtes d’accord, validez. Sinon, ne faites rien : ne rien envoyer reste privé et ne compte pas comme une validation."
+  data-t-own-none="Rien ne vous est demandé pour le moment. Gardez ce lien : c’est lui qui ouvre votre clé."
+{% else %}
+  data-t-asks="asks you to validate"
+  data-t-validate="I validate"
+  data-t-done="Validated ✓"
+  data-t-see="See the claim and its validations"
+  data-t-none="Nothing is asked of you right now. Keep this link: it serves again for the next request."
+  data-t-bad="This link is not recognised. Ask whoever invited you for a new one."
+  data-t-nolink="Open the whole link you received: it ends with a code after the # sign."
+  data-t-busy="Too many requests right now. Try again in a few minutes."
+  data-t-fail="The validation was not recorded. Try again."
+  data-t-follows="Your validation now follows your own key: validate with it, this one follows."
+  data-t-erased="Tinab no longer has your key: it is up to you to sign with it."
+  data-t-key-erased="Tinab has erased its copy. This is the last time this key is shown: keep it."
+  data-t-key-kept="Tinab keeps its copy: this link goes on validating."
+  data-t-key-gone="Tinab erased its copy of this key earlier."
+  data-t-confirm="Erase Tinab’s copy? This link will no longer validate: only you will be able to sign, with the key about to be shown."
+  data-t-pub="Public key"
+  data-t-priv="Private key (give it to nobody)"
+  data-t-own-eyebrow="Your key"
+  data-t-own-title="Your private link"
+  data-t-own-lead="When a quorum names your key, what you are asked to validate appears here. If you agree, validate. If you do not, do nothing: sending nothing stays private and does not count as a validation."
+  data-t-own-none="Nothing is asked of you right now. Keep this link: it is what opens your key."
+{% endif %}>
+  <p class="eyebrow"><b id="guest-eyebrow">{% if lang == 'fr' %}Invitation{% else %}Invitation{% endif %}</b></p>
+  <h1><span id="guest-title">{% if lang == 'fr' %}On vous demande de valider{% else %}You are asked to validate{% endif %}</span></h1>
+  <p class="lead" id="guest-lead">{% if lang == 'fr' %}Lisez l’affirmation. Si vous êtes d’accord, validez. Sinon, ne faites rien : ne rien envoyer reste privé et ne compte pas comme une validation.{% else %}Read the claim. If you agree, validate. If you do not, do nothing: sending nothing stays private and does not count as a validation.{% endif %}</p>
+  <noscript><p class="flash err">{% if lang == 'fr' %}Cette page a besoin de JavaScript pour lire votre invitation.{% else %}This page needs JavaScript to read your invitation.{% endif %}</p></noscript>
+  <p class="flash err" id="guest-msg" hidden></p>
+  <div id="guest-requests" class="guest-list" aria-live="polite"></div>
+
+  <details class="guest-key" id="guest-key" hidden>
+    <summary>{% if lang == 'fr' %}Votre clé de signature{% else %}Your signing key{% endif %}</summary>
+    <p>{% if lang == 'fr' %}Pour que personne n’ait à vous attendre, Tinab a créé une clé de signature pour vous, et signe avec elle quand vous validez ici. Cette clé est à vous : vous pouvez la récupérer. Tinab en garde une copie pour que ce lien serve encore aux prochaines demandes, jusqu’à ce que vous demandiez de l’effacer.{% else %}So that nobody has to wait for you, Tinab made a signing key for you, and signs with it when you validate here. The key is yours: you can retrieve it. Tinab keeps a copy so that this link serves again for the next requests, until you ask for it to be erased.{% endif %}</p>
+    <p class="cta">
+      <button class="btn btn-ghost btn-sm" type="button" id="guest-key-show">{% if lang == 'fr' %}Afficher ma clé{% else %}Show my key{% endif %}</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="guest-key-erase">{% if lang == 'fr' %}Afficher ma clé et effacer la copie de Tinab{% else %}Show my key and erase Tinab’s copy{% endif %}</button>
+    </p>
+    <p class="note" id="guest-key-note" hidden></p>
+    <pre class="guest-key-out" id="guest-key-out" hidden></pre>
+    <p class="note">{% if lang == 'fr' %}Une fois la copie effacée, ce lien ne valide plus : vous signez vous-même, avec la clé. Vous êtes un agent, ou vous avez déjà votre clé ? La marche à suivre est dans <a href="{{ prefix }}/AGENTS.md">/AGENTS.md</a>, section « Guests ».{% else %}Once the copy is erased, this link no longer validates: you sign yourself, with the key. Are you an agent, or do you already have a key of your own? The steps are in <a href="{{ prefix }}/AGENTS.md">/AGENTS.md</a>, section “Guests”.{% endif %}</p>
+  </details>
+</section>
+<script src="{{ prefix }}/static/guest.js?v=2"></script>
+{% endblock %}

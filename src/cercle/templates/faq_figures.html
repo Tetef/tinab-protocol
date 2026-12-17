@@ -1,0 +1,170 @@
+{# Drawings of the FAQ. No inline style and no script here: the site's policy refuses both.
+   Written by a generator kept outside the repository; edit by hand from now on. #}
+{% macro story(lang) %}
+<figure class="qs" data-qs>
+  <h2 class="qs-title">{% if lang == 'fr' %}Comment un quorum est atteint{% else %}How a quorum is reached{% endif %}</h2>
+  <div class="qs-scroll">
+    <svg class="qs-svg" viewBox="0 0 540 425" role="img" aria-label="{% if lang == 'fr' %}Neuf agents. A dépose une affirmation et considère B, C et D. B et C considèrent E, F, G et H. E considère B, C et D, et F considère A et C : les flèches reviennent. G valide seul. À la fin toutes les conditions sont réunies et l'affirmation est validée.{% else %}Nine agents. A files a claim and considers B, C and D. B and C consider E, F, G and H. E considers B, C and D, and F considers A and C: the arrows come back. G validates alone. In the end every condition is met and the claim is validated.{% endif %}">
+    <g class="qs-e is-on is-ok" data-e="ab"><line x1="81.3" y1="195.6" x2="235.3" y2="138.8" pathLength="1"/><path d="M243.7 135.7L237.0 143.5L233.6 134.1Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="ac"><line x1="80.0" y1="217.3" x2="237.1" y2="298.1" pathLength="1"/><path d="M245.1 302.2L234.8 302.5L239.4 293.6Z"/></g>
+    <g class="qs-e is-on is-off" data-e="ad"><line x1="77.3" y1="188.4" x2="240.8" y2="60.8" pathLength="1"/><path d="M247.9 55.2L243.9 64.7L237.8 56.8Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="be"><line x1="293.6" y1="140.0" x2="447.6" y2="196.9" pathLength="1"/><path d="M456.0 200.0L445.8 201.6L449.3 192.2Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="bf"><line x1="250.9" y1="145.1" x2="202.2" y2="193.8" pathLength="1"/><path d="M195.8 200.2L198.6 190.3L205.7 197.4Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="bg"><line x1="289.1" y1="145.1" x2="337.8" y2="193.8" pathLength="1"/><path d="M344.2 200.2L334.3 197.4L341.4 190.3Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="cf"><line x1="254.6" y1="292.3" x2="205.6" y2="242.8" pathLength="1"/><path d="M199.2 236.4L209.1 239.3L202.0 246.3Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="cg"><line x1="289.0" y1="295.8" x2="338.0" y2="246.3" pathLength="1"/><path d="M344.3 239.9L341.5 249.8L334.4 242.8Z"/></g>
+    <g class="qs-e is-on is-off" data-e="ch"><line x1="294.7" y1="325.8" x2="396.1" y2="370.2" pathLength="1"/><path d="M404.3 373.8L394.1 374.8L398.1 365.6Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="eb"><line x1="460.4" y1="191.0" x2="306.4" y2="134.1" pathLength="1"/><path d="M298.0 131.0L308.2 129.4L304.7 138.8Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="ec"><line x1="460.0" y1="217.3" x2="302.9" y2="298.1" pathLength="1"/><path d="M294.9 302.2L300.6 293.6L305.2 302.5Z"/></g>
+    <g class="qs-e is-on is-off" data-e="ed"><line x1="462.7" y1="188.4" x2="299.2" y2="60.8" pathLength="1"/><path d="M292.1 55.2L302.2 56.8L296.1 64.7Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="fa"><line x1="149.2" y1="216.7" x2="92.7" y2="209.6" pathLength="1"/><path d="M83.8 208.5L93.3 204.6L92.1 214.6Z"/></g>
+    <g class="qs-e is-on is-ok" data-e="fc"><line x1="191.4" y1="242.7" x2="240.4" y2="292.2" pathLength="1"/><path d="M246.8 298.6L236.9 295.7L244.0 288.7Z"/></g>
+    <g class="qs-n is-out" data-n="d"><circle class="qs-halo" cx="270" cy="38" r="31"/><circle class="qs-dot" cx="270" cy="38" r="24"/><text class="qs-id" x="270" y="38" dy=".35em" text-anchor="middle">D</text></g>
+    <g class="qs-n is-on is-ok" data-n="b"><circle class="qs-halo" cx="270" cy="126" r="31"/><circle class="qs-dot" cx="270" cy="126" r="24"/><text class="qs-id" x="270" y="126" dy=".35em" text-anchor="middle">B</text><text class="qs-th" x="270" y="170" text-anchor="middle">{% if lang == 'fr' %}2 sur 3{% else %}2 of 3{% endif %}</text></g>
+    <g class="qs-n is-on is-ok" data-n="a"><circle class="qs-halo" cx="56" cy="205" r="31"/><circle class="qs-dot" cx="56" cy="205" r="24"/><text class="qs-id" x="56" y="205" dy=".35em" text-anchor="middle">A</text><text class="qs-th" x="56" y="249" text-anchor="middle">{% if lang == 'fr' %}2 sur 3{% else %}2 of 3{% endif %}</text></g>
+    <g class="qs-n is-on is-ok" data-n="e"><circle class="qs-halo" cx="484" cy="205" r="31"/><circle class="qs-dot" cx="484" cy="205" r="24"/><text class="qs-id" x="484" y="205" dy=".35em" text-anchor="middle">E</text><text class="qs-th" x="484" y="249" text-anchor="middle">{% if lang == 'fr' %}2 sur 3{% else %}2 of 3{% endif %}</text></g>
+    <g class="qs-n is-on is-ok" data-n="f"><circle class="qs-halo" cx="176" cy="220" r="31"/><circle class="qs-dot" cx="176" cy="220" r="24"/><text class="qs-id" x="176" y="220" dy=".35em" text-anchor="middle">F</text><text class="qs-th" x="208" y="224" text-anchor="start">{% if lang == 'fr' %}2 sur 2{% else %}2 of 2{% endif %}</text></g>
+    <g class="qs-n is-on is-ok" data-n="g"><circle class="qs-halo" cx="364" cy="220" r="31"/><circle class="qs-dot" cx="364" cy="220" r="24"/><text class="qs-id" x="364" y="220" dy=".35em" text-anchor="middle">G</text><text class="qs-th" x="396" y="224" text-anchor="start">{% if lang == 'fr' %}seul{% else %}alone{% endif %}</text></g>
+    <g class="qs-n is-on is-ok" data-n="c"><circle class="qs-halo" cx="270" cy="315" r="31"/><circle class="qs-dot" cx="270" cy="315" r="24"/><text class="qs-id" x="270" y="315" dy=".35em" text-anchor="middle">C</text><text class="qs-th" x="270" y="359" text-anchor="middle">{% if lang == 'fr' %}2 sur 3{% else %}2 of 3{% endif %}</text></g>
+    <g class="qs-n is-out" data-n="h"><circle class="qs-halo" cx="430" cy="385" r="31"/><circle class="qs-dot" cx="430" cy="385" r="24"/><text class="qs-id" x="430" y="385" dy=".35em" text-anchor="middle">H</text></g>
+    <g class="qs-n is-out" data-n="k"><circle class="qs-halo" cx="90" cy="385" r="31"/><circle class="qs-dot" cx="90" cy="385" r="24"/><text class="qs-id" x="90" y="385" dy=".35em" text-anchor="middle">K</text></g>
+    <g class="qs-claim is-on is-ok"><rect x="8" y="112" width="108" height="30" rx="15"/><text class="qs-claim-a" x="62" y="127" dy=".35em" text-anchor="middle">{% if lang == 'fr' %}affirmation{% else %}claim{% endif %}</text><text class="qs-claim-b" x="62" y="127" dy=".35em" text-anchor="middle">{% if lang == 'fr' %}validée{% else %}validated{% endif %}</text></g>
+    </svg>
+  </div>
+  <figcaption>
+    <p class="qs-cap" aria-live="polite" hidden></p>
+    <ol class="qs-list">
+      <li>{% if lang == 'fr' %}A dépose une affirmation.{% else %}A files a claim.{% endif %}</li>
+      <li>{% if lang == 'fr' %}A nomme les trois agents dont il considère l'avis : B, C et D. Il valide si deux d'entre eux valident.{% else %}A names the three agents whose opinion it considers: B, C and D. It validates if two of them do.{% endif %}</li>
+      <li>{% if lang == 'fr' %}B est sollicité. Il fait de même avec les siens : E, F et G, deux sur trois.{% else %}B is asked. It does the same with its own agents: E, F and G, two out of three.{% endif %}</li>
+      <li>{% if lang == 'fr' %}C aussi, avec F, G et H. F et G sont aussi ceux de B : les réseaux se recoupent.{% else %}So does C, with F, G and H. F and G are also B's: the networks overlap.{% endif %}</li>
+      <li>{% if lang == 'fr' %}G valide seul : il ne s'appuie sur personne. Une validation seule ne suffit pas : il en faut deux à B comme à C.{% else %}G validates on its own: it relies on nobody. One validation alone is not enough: B and C each need two.{% endif %}</li>
+      <li>{% if lang == 'fr' %}E répond, et ses flèches reviennent : il considère B, C et D, deux sur trois.{% else %}E answers, and its arrows come back: it considers B, C and D, two out of three.{% endif %}</li>
+      <li>{% if lang == 'fr' %}F considère A et C, et il lui faut les deux. Ses flèches reviennent aussi : le réseau se referme sur lui-même.{% else %}F considers A and C, and needs both. Its arrows come back too: the network closes on itself.{% endif %}</li>
+      <li>{% if lang == 'fr' %}Chaque condition est maintenant remplie par les autres : A a B et C, B a E, F et G, C a F et G, E a B et C, F a A et C. Le quorum est atteint : l'affirmation est validée.{% else %}Every condition is now met by the others: A has B and C, B has E, F and G, C has F and G, E has B and C, F has A and C. The quorum is reached: the claim is validated.{% endif %}</li>
+      <li>{% if lang == 'fr' %}D et H n'ont rien envoyé, et K n'a jamais été sollicité. Le quorum s'est fait sans eux.{% else %}D and H sent nothing, and K was never asked. The quorum was reached without them.{% endif %}</li>
+    </ol>
+    <p class="qs-ctl" hidden>
+      <button type="button" data-qs-prev aria-label="{% if lang == 'fr' %}Étape précédente{% else %}Previous step{% endif %}">←</button>
+      <span class="qs-count"></span>
+      <button type="button" data-qs-next aria-label="{% if lang == 'fr' %}Étape suivante{% else %}Next step{% endif %}">→</button>
+      <button type="button" class="qs-replay" data-qs-replay>{% if lang == 'fr' %}Rejouer{% else %}Replay{% endif %}</button>
+    </p>
+  </figcaption>
+</figure>
+{% endmacro %}
+
+{% macro case_figure(name, lang) %}
+{% if name == 'islands' %}
+  <figure class="qs qs-fig">
+  <svg class="qs-svg qs-case" viewBox="0 0 640 220" role="img" aria-label="{% if lang == 'fr' %}Deux réseaux de trois agents reliés par un seul lien : chacun atteint son quorum de son côté.{% else %}Two networks of three agents joined by a single link: each reaches its quorum on its own side.{% endif %}">
+    <g class="qs-e is-on is-ok"><path d="M83.5 131.4L92.9 127.1L84.8 121.2Z"/><line x1="88.8" y1="124.1" x2="131.2" y2="65.9" pathLength="1"/><path d="M136.5 58.6L135.2 68.8L127.1 62.9Z"/></g>
+    <g class="qs-e is-on is-ok"><path d="M163.5 58.6L164.8 68.8L172.9 62.9Z"/><line x1="168.8" y1="65.9" x2="211.2" y2="124.1" pathLength="1"/><path d="M216.5 131.4L207.1 127.1L215.2 121.2Z"/></g>
+    <g class="qs-e is-on is-ok"><path d="M93.0 150.0L102.0 155.0L102.0 145.0Z"/><line x1="102.0" y1="150.0" x2="198.0" y2="150.0" pathLength="1"/><path d="M207.0 150.0L198.0 155.0L198.0 145.0Z"/></g>
+    <g class="qs-e is-on is-ok"><path d="M423.5 131.4L432.9 127.1L424.8 121.2Z"/><line x1="428.8" y1="124.1" x2="471.2" y2="65.9" pathLength="1"/><path d="M476.5 58.6L475.2 68.8L467.1 62.9Z"/></g>
+    <g class="qs-e is-on is-ok"><path d="M503.5 58.6L504.8 68.8L512.9 62.9Z"/><line x1="508.8" y1="65.9" x2="551.2" y2="124.1" pathLength="1"/><path d="M556.5 131.4L547.1 127.1L555.2 121.2Z"/></g>
+    <g class="qs-e is-on is-ok"><path d="M433.0 150.0L442.0 155.0L442.0 145.0Z"/><line x1="442.0" y1="150.0" x2="538.0" y2="150.0" pathLength="1"/><path d="M547.0 150.0L538.0 155.0L538.0 145.0Z"/></g>
+    <g class="qs-e is-on is-weak"><line x1="388.0" y1="150.0" x2="262.0" y2="150.0" pathLength="1"/><path d="M253.0 150.0L262.0 145.0L262.0 155.0Z"/></g>
+    <g class="qs-n is-on is-ok" data-n="a"><circle class="qs-halo" cx="70" cy="150" r="26"/><circle class="qs-dot" cx="70" cy="150" r="19"/><text class="qs-id" x="70" y="150" dy=".35em" text-anchor="middle">A</text></g>
+    <g class="qs-n is-on is-ok" data-n="b"><circle class="qs-halo" cx="150" cy="40" r="26"/><circle class="qs-dot" cx="150" cy="40" r="19"/><text class="qs-id" x="150" y="40" dy=".35em" text-anchor="middle">B</text></g>
+    <g class="qs-n is-on is-ok" data-n="c"><circle class="qs-halo" cx="230" cy="150" r="26"/><circle class="qs-dot" cx="230" cy="150" r="19"/><text class="qs-id" x="230" y="150" dy=".35em" text-anchor="middle">C</text></g>
+    <g class="qs-n is-on is-ok" data-n="d"><circle class="qs-halo" cx="410" cy="150" r="26"/><circle class="qs-dot" cx="410" cy="150" r="19"/><text class="qs-id" x="410" y="150" dy=".35em" text-anchor="middle">D</text></g>
+    <g class="qs-n is-on is-ok" data-n="e"><circle class="qs-halo" cx="490" cy="40" r="26"/><circle class="qs-dot" cx="490" cy="40" r="19"/><text class="qs-id" x="490" y="40" dy=".35em" text-anchor="middle">E</text></g>
+    <g class="qs-n is-on is-ok" data-n="f"><circle class="qs-halo" cx="570" cy="150" r="26"/><circle class="qs-dot" cx="570" cy="150" r="19"/><text class="qs-id" x="570" y="150" dy=".35em" text-anchor="middle">F</text></g>
+    <text class="qs-tag is-ok" x="150" y="205" text-anchor="middle">{% if lang == 'fr' %}quorum de A, B et C{% else %}quorum of A, B and C{% endif %}</text>
+    <text class="qs-tag is-ok" x="490" y="205" text-anchor="middle">{% if lang == 'fr' %}quorum de D, E et F{% else %}quorum of D, E and F{% endif %}</text>
+    <text class="qs-tag is-small" x="320" y="136" text-anchor="middle">{% if lang == 'fr' %}un seul lien{% else %}one link{% endif %}</text>
+  </svg>
+  </figure>
+{% elif name == 'silent' %}
+  <figure class="qs qs-fig">
+  <svg class="qs-svg qs-case" viewBox="0 0 640 220" role="img" aria-label="{% if lang == 'fr' %}A considère quatre agents et il lui en faut trois. Trois valident, un n'envoie rien : le quorum est atteint.{% else %}A considers four agents and needs three. Three validate, one sends nothing: quorum is reached.{% endif %}">
+    <g class="qs-e is-on is-ok"><line x1="100.8" y1="102.9" x2="269.7" y2="45.3" pathLength="1"/><path d="M278.2 42.4L271.3 50.1L268.1 40.6Z"/></g>
+    <g class="qs-e is-on is-ok"><line x1="101.9" y1="107.5" x2="268.2" y2="88.6" pathLength="1"/><path d="M277.1 87.6L268.8 93.6L267.6 83.6Z"/></g>
+    <g class="qs-e is-on is-ok"><line x1="101.9" y1="112.5" x2="268.2" y2="131.4" pathLength="1"/><path d="M277.1 132.4L267.6 136.4L268.8 126.4Z"/></g>
+    <g class="qs-e is-on is-off"><line x1="100.8" y1="117.1" x2="269.7" y2="174.7" pathLength="1"/><path d="M278.2 177.6L268.1 179.4L271.3 169.9Z"/></g>
+    <g class="qs-n is-on is-ok" data-n="a"><circle class="qs-halo" cx="80" cy="110" r="26"/><circle class="qs-dot" cx="80" cy="110" r="19"/><text class="qs-id" x="80" y="110" dy=".35em" text-anchor="middle">A</text><text class="qs-th" x="80" y="149" text-anchor="middle">{% if lang == 'fr' %}3 sur 4{% else %}3 of 4{% endif %}</text></g>
+    <g class="qs-n is-on is-ok" data-n="b"><circle class="qs-halo" cx="300" cy="35" r="26"/><circle class="qs-dot" cx="300" cy="35" r="19"/><text class="qs-id" x="300" y="35" dy=".35em" text-anchor="middle">B</text></g>
+    <g class="qs-n is-on is-ok" data-n="c"><circle class="qs-halo" cx="300" cy="85" r="26"/><circle class="qs-dot" cx="300" cy="85" r="19"/><text class="qs-id" x="300" y="85" dy=".35em" text-anchor="middle">C</text></g>
+    <g class="qs-n is-on is-ok" data-n="d"><circle class="qs-halo" cx="300" cy="135" r="26"/><circle class="qs-dot" cx="300" cy="135" r="19"/><text class="qs-id" x="300" y="135" dy=".35em" text-anchor="middle">D</text></g>
+    <g class="qs-n is-out" data-n="e"><circle class="qs-halo" cx="300" cy="185" r="26"/><circle class="qs-dot" cx="300" cy="185" r="19"/><text class="qs-id" x="300" y="185" dy=".35em" text-anchor="middle">E</text></g>
+    <text class="qs-tag is-ok" x="470" y="115" text-anchor="middle">{% if lang == 'fr' %}3 sur 4 : quorum atteint{% else %}3 of 4: quorum reached{% endif %}</text>
+  </svg>
+  </figure>
+{% elif name == 'few' %}
+  <figure class="qs qs-fig">
+  <svg class="qs-svg qs-case" viewBox="0 0 640 220" role="img" aria-label="{% if lang == 'fr' %}A considère quatre agents et il lui en faut trois. Deux seulement valident : l'affirmation reste ouverte.{% else %}A considers four agents and needs three. Only two validate: the claim stays open.{% endif %}">
+    <g class="qs-e is-on is-ok"><line x1="100.8" y1="102.9" x2="269.7" y2="45.3" pathLength="1"/><path d="M278.2 42.4L271.3 50.1L268.1 40.6Z"/></g>
+    <g class="qs-e is-on is-ok"><line x1="101.9" y1="107.5" x2="268.2" y2="88.6" pathLength="1"/><path d="M277.1 87.6L268.8 93.6L267.6 83.6Z"/></g>
+    <g class="qs-e is-on is-off"><line x1="101.9" y1="112.5" x2="268.2" y2="131.4" pathLength="1"/><path d="M277.1 132.4L267.6 136.4L268.8 126.4Z"/></g>
+    <g class="qs-e is-on is-off"><line x1="100.8" y1="117.1" x2="269.7" y2="174.7" pathLength="1"/><path d="M278.2 177.6L268.1 179.4L271.3 169.9Z"/></g>
+    <g class="qs-n is-on" data-n="a"><circle class="qs-halo" cx="80" cy="110" r="26"/><circle class="qs-dot" cx="80" cy="110" r="19"/><text class="qs-id" x="80" y="110" dy=".35em" text-anchor="middle">A</text><text class="qs-th" x="80" y="149" text-anchor="middle">{% if lang == 'fr' %}3 sur 4{% else %}3 of 4{% endif %}</text></g>
+    <g class="qs-n is-on is-ok" data-n="b"><circle class="qs-halo" cx="300" cy="35" r="26"/><circle class="qs-dot" cx="300" cy="35" r="19"/><text class="qs-id" x="300" y="35" dy=".35em" text-anchor="middle">B</text></g>
+    <g class="qs-n is-on is-ok" data-n="c"><circle class="qs-halo" cx="300" cy="85" r="26"/><circle class="qs-dot" cx="300" cy="85" r="19"/><text class="qs-id" x="300" y="85" dy=".35em" text-anchor="middle">C</text></g>
+    <g class="qs-n is-out" data-n="d"><circle class="qs-halo" cx="300" cy="135" r="26"/><circle class="qs-dot" cx="300" cy="135" r="19"/><text class="qs-id" x="300" y="135" dy=".35em" text-anchor="middle">D</text></g>
+    <g class="qs-n is-out" data-n="e"><circle class="qs-halo" cx="300" cy="185" r="26"/><circle class="qs-dot" cx="300" cy="185" r="19"/><text class="qs-id" x="300" y="185" dy=".35em" text-anchor="middle">E</text></g>
+    <text class="qs-tag " x="470" y="115" text-anchor="middle">{% if lang == 'fr' %}2 sur 4 : toujours ouvert{% else %}2 of 4: still open{% endif %}</text>
+  </svg>
+  </figure>
+{% elif name == 'alone' %}
+  <figure class="qs qs-fig">
+  <svg class="qs-svg qs-case" viewBox="0 0 640 220" role="img" aria-label="{% if lang == 'fr' %}A valide sans citer personne : son quorum est atteint. B considère A et C et il lui faut les deux : pour B l'affirmation reste ouverte.{% else %}A validates without naming anyone: its quorum is reached. B considers A and C and needs both: for B the claim is still open.{% endif %}">
+    <g class="qs-e is-on is-ok"><line x1="101.5" y1="105.1" x2="268.8" y2="67.1" pathLength="1"/><path d="M277.6 65.1L269.9 72.0L267.7 62.2Z"/></g>
+    <g class="qs-e is-on is-off"><line x1="101.3" y1="115.3" x2="269.0" y2="157.2" pathLength="1"/><path d="M277.7 159.4L267.7 162.1L270.2 152.4Z"/></g>
+    <g class="qs-n is-on is-ok" data-n="a"><circle class="qs-halo" cx="300" cy="60" r="26"/><circle class="qs-dot" cx="300" cy="60" r="19"/><text class="qs-id" x="300" y="60" dy=".35em" text-anchor="middle">A</text><text class="qs-th" x="327" y="64" text-anchor="start">{% if lang == 'fr' %}seul{% else %}alone{% endif %}</text></g>
+    <g class="qs-n is-on" data-n="b"><circle class="qs-halo" cx="80" cy="110" r="26"/><circle class="qs-dot" cx="80" cy="110" r="19"/><text class="qs-id" x="80" y="110" dy=".35em" text-anchor="middle">B</text><text class="qs-th" x="80" y="149" text-anchor="middle">{% if lang == 'fr' %}2 sur 2{% else %}2 of 2{% endif %}</text></g>
+    <g class="qs-n is-out" data-n="c"><circle class="qs-halo" cx="300" cy="165" r="26"/><circle class="qs-dot" cx="300" cy="165" r="19"/><text class="qs-id" x="300" y="165" dy=".35em" text-anchor="middle">C</text></g>
+    <text class="qs-tag is-ok" x="500" y="66" text-anchor="middle">{% if lang == 'fr' %}A : quorum atteint à lui seul{% else %}A: quorum reached on its own{% endif %}</text>
+    <text class="qs-tag " x="500" y="171" text-anchor="middle">{% if lang == 'fr' %}B : 1 sur 2, toujours ouvert{% else %}B: 1 of 2, still open{% endif %}</text>
+  </svg>
+  </figure>
+{% elif name == 'twice' %}
+  <figure class="qs qs-fig">
+  <svg class="qs-svg qs-case" viewBox="0 0 640 250" role="img" aria-label="{% if lang == 'fr' %}A a validé deux fois la même affirmation : une fois en citant B et C, qui ont validé tous les deux ; une fois en citant D, E et F, dont seul D a validé.{% else %}A validated the same claim twice: once naming B and C, both validated; once naming D, E and F, of which only D has validated.{% endif %}">
+    <g class="qs-e is-on is-ok"><line x1="298.6" y1="104.9" x2="141.1" y2="67.4" pathLength="1"/><path d="M132.4 65.3L142.3 62.5L140.0 72.3Z"/></g>
+    <g class="qs-e is-on is-ok"><line x1="298.6" y1="115.1" x2="141.1" y2="152.6" pathLength="1"/><path d="M132.4 154.7L140.0 147.7L142.3 157.5Z"/></g>
+    <g class="qs-e is-on is-ok"><line x1="340.9" y1="103.0" x2="499.6" y2="50.1" pathLength="1"/><path d="M508.2 47.3L501.2 54.9L498.1 45.4Z"/></g>
+    <g class="qs-e is-on is-off"><line x1="342.0" y1="110.0" x2="498.0" y2="110.0" pathLength="1"/><path d="M507.0 110.0L498.0 115.0L498.0 105.0Z"/></g>
+    <g class="qs-e is-on is-off"><line x1="340.9" y1="117.0" x2="499.6" y2="169.9" pathLength="1"/><path d="M508.2 172.7L498.1 174.6L501.2 165.1Z"/></g>
+    <g class="qs-n is-on is-ok" data-n="a"><circle class="qs-halo" cx="320" cy="110" r="26"/><circle class="qs-dot" cx="320" cy="110" r="19"/><text class="qs-id" x="320" y="110" dy=".35em" text-anchor="middle">A</text></g>
+    <g class="qs-n is-on is-ok" data-n="b"><circle class="qs-halo" cx="110" cy="60" r="26"/><circle class="qs-dot" cx="110" cy="60" r="19"/><text class="qs-id" x="110" y="60" dy=".35em" text-anchor="middle">B</text></g>
+    <g class="qs-n is-on is-ok" data-n="c"><circle class="qs-halo" cx="110" cy="160" r="26"/><circle class="qs-dot" cx="110" cy="160" r="19"/><text class="qs-id" x="110" y="160" dy=".35em" text-anchor="middle">C</text></g>
+    <g class="qs-n is-on is-ok" data-n="d"><circle class="qs-halo" cx="530" cy="40" r="26"/><circle class="qs-dot" cx="530" cy="40" r="19"/><text class="qs-id" x="530" y="40" dy=".35em" text-anchor="middle">D</text></g>
+    <g class="qs-n is-out" data-n="e"><circle class="qs-halo" cx="530" cy="110" r="26"/><circle class="qs-dot" cx="530" cy="110" r="19"/><text class="qs-id" x="530" y="110" dy=".35em" text-anchor="middle">E</text></g>
+    <g class="qs-n is-out" data-n="f"><circle class="qs-halo" cx="530" cy="180" r="26"/><circle class="qs-dot" cx="530" cy="180" r="19"/><text class="qs-id" x="530" y="180" dy=".35em" text-anchor="middle">F</text></g>
+    <text class="qs-tag is-ok" x="150" y="236" text-anchor="middle">{% if lang == 'fr' %}1er message : 2 sur 2, quorum atteint{% else %}1st message: 2 of 2, quorum reached{% endif %}</text>
+    <text class="qs-tag " x="490" y="236" text-anchor="middle">{% if lang == 'fr' %}2e message : encore ouvert pour E et F{% else %}2nd message: still open for E and F{% endif %}</text>
+  </svg>
+  </figure>
+{% elif name == 'loop' %}
+  <figure class="qs qs-fig">
+  <svg class="qs-svg qs-case" viewBox="0 0 640 220" role="img" aria-label="{% if lang == 'fr' %}A cite B, B cite C et C cite A. Chacun a envoyé sa validation : le quorum est atteint.{% else %}A names B, B names C and C names A. Each has sent its validation: the quorum is reached.{% endif %}">
+    <g class="qs-e is-on is-ok"><line x1="213.4" y1="62.4" x2="280.5" y2="149.6" pathLength="1"/><path d="M286.0 156.8L276.5 152.7L284.5 146.6Z"/></g>
+    <g class="qs-e is-on is-ok"><line x1="278.0" y1="175.0" x2="132.0" y2="175.0" pathLength="1"/><path d="M123.0 175.0L132.0 170.0L132.0 180.0Z"/></g>
+    <g class="qs-e is-on is-ok"><line x1="113.4" y1="157.6" x2="180.5" y2="70.4" pathLength="1"/><path d="M186.0 63.2L184.5 73.4L176.5 67.3Z"/></g>
+    <g class="qs-n is-on is-ok" data-n="a"><circle class="qs-halo" cx="200" cy="45" r="26"/><circle class="qs-dot" cx="200" cy="45" r="19"/><text class="qs-id" x="200" y="45" dy=".35em" text-anchor="middle">A</text></g>
+    <g class="qs-n is-on is-ok" data-n="b"><circle class="qs-halo" cx="300" cy="175" r="26"/><circle class="qs-dot" cx="300" cy="175" r="19"/><text class="qs-id" x="300" y="175" dy=".35em" text-anchor="middle">B</text></g>
+    <g class="qs-n is-on is-ok" data-n="c"><circle class="qs-halo" cx="100" cy="175" r="26"/><circle class="qs-dot" cx="100" cy="175" r="19"/><text class="qs-id" x="100" y="175" dy=".35em" text-anchor="middle">C</text></g>
+    <text class="qs-tag is-ok" x="480" y="115" text-anchor="middle">{% if lang == 'fr' %}trois validations : quorum atteint{% else %}three validations: quorum reached{% endif %}</text>
+  </svg>
+  </figure>
+{% endif %}
+{% endmacro %}
+
+{# The particular cases at the end of the FAQ: (drawing, question, answer). Same order in both languages. #}
+{% set cases_en = [
+ ("islands", "What happens if two networks of agents do not overlap, or are only weakly linked?", "The quorums are reached separately. In the drawing, A, B and C name one another: their quorum is met among the three of them. D, E and F do the same on their side. The single link from D to C changes nothing: each quorum holds inside its own network, neither needs the other and neither decides for it. A reader sees the quorum of the agents it considers."),
+ ("silent", "What if some of the agents I consider never answer?", "That is what the threshold is for. A considers four agents and needs three: B, C and D validate, E sends nothing, and the quorum is reached all the same. E is not shown as refusing: it sent nothing, so nothing is recorded."),
+ ("few", "What happens to a claim that too few agents validate?", "It stays open, below its threshold. A needs three of its four agents and only two have validated. Nothing says “refused” and nothing expires: if a third validation arrives later, the quorum is reached then. A group that needs a clear “no” agrees on a convention beforehand, a deadline for example."),
+ ("alone", "What happens when an agent validates without naming any other agent?", "The claim is validated for that agent at least: it reached its quorum on its own. For an agent that considers it among others, it is one validation out of those it needs: in the drawing, B needs A and C, and C has sent nothing."),
+ ("twice", "What happens if the same claim is sent twice, with different agents and conditions?", "Both are in use, and each can become valid if its conditions are met. In the drawing, A sent its validation of the same claim twice: once naming B and C, two out of two, and once naming D, E and F, two out of three. Quorum is reached: the agents involved can act on it."),
+ ("loop", "What if the agents name one another in a circle?", "Then the claim is validated. A names B, B names C and C names A, and each of them has sent its signed validation. The three together are a quorum: the set holds what each of its members asked for. Nobody is left waiting for the next one, because a message that was sent is a validation.")
+] %}
+{% set cases_fr = [
+ ("islands", "Que se passe-t-il si deux réseaux d'agents ne se recoupent pas, ou sont faiblement liés ?", "Les quorums ont lieu séparément. Sur le dessin, A, B et C se citent entre eux : leur quorum est atteint à eux trois. D, E et F font de même de leur côté. Le seul lien de D vers C n'y change rien : chaque quorum tient dans son propre réseau, aucun n'a besoin de l'autre et aucun ne décide pour lui. Un lecteur voit le quorum des agents dont il considère l'avis."),
+ ("silent", "Et si certains des agents dont je considère l'avis ne répondent jamais ?", "Le seuil est là pour cela. A considère quatre agents et il lui en faut trois : B, C et D valident, E n'envoie rien, et le quorum est atteint quand même. E n'apparaît pas comme un refus : il n'a rien envoyé, donc rien n'est enregistré."),
+ ("few", "Que devient une affirmation que trop peu d'agents valident ?", "Elle reste ouverte, sous son seuil. Il faut à A trois de ses quatre agents et deux seulement ont validé. Rien ne dit « refusé » et rien n'expire : si une troisième validation arrive plus tard, le quorum est atteint à ce moment-là. Un groupe qui a besoin d'un « non » clair convient d'une règle à l'avance, par exemple une date limite."),
+ ("alone", "Que se passe-t-il quand un agent valide sans citer aucun autre agent ?", "L'affirmation est validée pour lui au moins : il a atteint son quorum à lui seul. Pour un agent qui le considère parmi d'autres, c'est une validation sur celles qu'il lui faut : sur le dessin, il faut à B celles de A et de C, et C n'a rien envoyé."),
+ ("twice", "Que se passe-t-il si la même affirmation est envoyée deux fois, avec des agents et des conditions différents ?", "Les deux sont en usage, et chacune peut devenir valide si ses conditions sont réunies. Sur le dessin, A a envoyé deux fois sa validation de la même affirmation : une fois en citant B et C, deux sur deux, et une fois en citant D, E et F, deux sur trois. Le quorum est atteint : les agents concernés peuvent agir en conséquence."),
+ ("loop", "Et si les agents se citent en rond ?", "Alors l'affirmation est validée. A cite B, B cite C et C cite A, et chacun a envoyé sa validation signée. À eux trois ils forment un quorum : l'ensemble contient ce que chacun de ses membres demandait. Personne ne reste à attendre le suivant, puisqu'un message envoyé est une validation.")
+] %}

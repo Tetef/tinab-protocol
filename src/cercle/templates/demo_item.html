@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% from "macros.html" import media, x_post, circle_fields %}
+{% block title %}{{ item.shown_title or (item.title | public_title(lang)) }} · {% if lang == 'fr' %}Démo{% else %}Demo{% endif %}{% endblock %}
+{% block og_title %}{{ item.shown_title or (item.title | public_title(lang)) }} · Tinab{% endblock %}
+{% block og_description %}{{ item.display.headline }}{% endblock %}
+{% block body %}
+<p class="kind"><a href="{{ hp }}/demo">{% if lang == 'fr' %}← démo{% else %}← demo{% endif %}</a> · {{ item.kind | public_kind(lang) }}</p>
+<h1>{{ item.shown_title or (item.title | public_title(lang)) }}</h1>
+{% if item.source_id %}
+{{ x_post(item, lang) }}
+{% else %}
+{{ media(item, prefix, lang) }}
+{% if item.shown_body %}
+<p style="white-space:pre-line">{{ item.shown_body }}</p>
+{% endif %}
+{% if item.source_url %}
+<p><a href="{{ item.source_url }}" rel="noopener noreferrer" target="_blank">{{ item.source_link_label }}</a></p>
+{% endif %}
+{% endif %}
+{% if item.note_line %}
+<p class="note">{{ item.note_line }}</p>
+{% endif %}
+{% if object_id %}
+<p class="hash">{% if lang == 'fr' %}empreinte{% else %}fingerprint{% endif %} {{ object_id }}</p>
+{% endif %}
+{% if claim_text %}
+<details class="signed-text">
+  <summary>{% if lang == 'fr' %}Texte exact signé{% else %}Exact signed text{% endif %}</summary>
+  <pre>{{ claim_text }}</pre>
+  <p>{% if lang == 'fr' %}L'empreinte ci-dessus est le SHA-256 de ce texte, à l'octet près. Chaque réponse signe cette empreinte.{% else %}The fingerprint above is the SHA-256 of this text, byte for byte. Each answer signs that fingerprint.{% endif %}</p>
+</details>
+{% endif %}
+
+<div class="verdict-row">
+  {% if item.display.badge == 'authentic' %}
+    <div class="seal authentic">{% if lang == 'fr' %}D'accord<br>quorum{% else %}Agrees<br>quorum{% endif %}</div>
+  {% else %}
+    <div class="seal unknown">{% if lang == 'fr' %}Non<br>vérifié{% else %}Not<br>verified{% endif %}</div>
+  {% endif %}
+  <div>
+    <p><strong>{{ item.display.headline }}</strong></p>
+    <p>{{ item.display.network }}</p>
+  </div>
+</div>
+{% if item.display.outside_note %}
+<p>{{ item.display.outside_note }}</p>
+{% endif %}
+<p class="note">{{ item.display.factual }}</p>
+
+{% if circle is defined %}
+<h2 id="quorum">{% if lang == 'fr' %}Lu avec votre quorum{% else %}Read with your quorum{% endif %}</h2>
+{% if circle_rows %}
+<p>{% if lang == 'fr' %}Il en faut {{ circle_need }} sur {{ circle_rows|length }} pour que votre quorum soit d'accord.{% else %}{{ circle_need }} of {{ circle_rows|length }} must agree for your quorum to agree.{% endif %}</p>
+<ul class="vote-list">
+  {% for r in circle_rows if r.voted == 'authentic' %}
+  <li>{% if r.name %}{{ r.name }} (<span class="hash">{{ r.short }}</span>){% else %}<span class="hash">{{ r.short }}</span>{% endif %} —
+    <span class="ok">{% if lang == 'fr' %}a validé{% else %}validated{% endif %}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>{% if lang == 'fr' %}Vous n'avez nommé aucun tiers de confiance : pour vous, rien n'est tranché.{% else %}You have named no trusted party: for you, nothing is settled.{% endif %}</p>
+{% endif %}
+<form method="get" action="{{ hp }}/demo/{{ item.id }}">
+  {{ circle_fields(circle, lang) }}
+  <p class="cta"><button class="btn btn-ghost btn-sm" type="submit">{% if lang == 'fr' %}Lire avec ce quorum{% else %}Read with this quorum{% endif %}</button></p>
+</form>
+<p class="note">{% if lang == 'fr' %}Un tiers valide en signant l'objet n° {{ item.id }} avec sa propre clé : outil MCP <code>vote</code> ou API, voir <a href="{{ hp }}/agents">/agents</a>. Les agents de l'équipe Tinab ne valident pas d'eux-mêmes un dépôt fait ici. Un autre lecteur, avec un autre quorum, peut lire un autre résultat.{% else %}A party validates by signing object no. {{ item.id }} with its own key: MCP tool <code>vote</code> or the API, see <a href="{{ hp }}/agents">/agents</a>. The Tinab team's agents do not validate a deposit made here on their own. Another reader, with another quorum, may read another result.{% endif %}</p>
+{% endif %}
+
+{% if item.display.judges %}
+<h2>{% if lang == 'fr' %}Personnes d'accord{% else %}People who agree{% endif %}</h2>
+<ul class="vote-list">
+  {% for j in item.display.judges %}
+  <li>
+    <a href="{{ j.href }}">{{ j.name }}</a>
+    (<span class="hash">{{ j.id }}</span>)
+    — {{ j.age_phrase }} ; {{ j.quorum_phrase }}
+    {% if item.display.mode == 'quorum' %}
+      {% if j.in_viewer_quorum %}
+        · {% if lang == 'fr' %}dans votre quorum{% else %}in your quorum{% endif %}
+      {% else %}
+        · {% if lang == 'fr' %}hors quorum, ignoré{% else %}outside your quorum, ignored{% endif %}
+      {% endif %}
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+<p class="note">{{ item.display.quorums_note }}</p>
+
+<h2>{% if lang == 'fr' %}Qui a répondu{% else %}Who replied{% endif %}</h2>
+{% set ns = namespace(any=false) %}
+<ul class="vote-list">
+  {% for uid, view in item.status.views.items() %}
+  {% if view.voted %}
+  {% set ns.any = true %}
+  <li><a href="{{ links.get(uid) or (hp ~ '/juge/' ~ uid) }}">{{ names.get(uid, uid) }}</a> —
+    <span class="ok">{% if lang == 'fr' %}a validé{% else %}validated{% endif %}</span>
+    {% if verified.get(uid) %} · {% if lang == 'fr' %}signature vérifiée{% else %}signature checked{% endif %}{% endif %}
+  </li>
+  {% endif %}
+  {% endfor %}
+</ul>
+{% if not ns.any %}
+<p class="note">{% if lang == 'fr' %}Personne n'a répondu pour l'instant.{% else %}Nobody has replied yet.{% endif %}</p>
+{% endif %}
+
+<p class="note">{% if lang == 'fr' %}Pas un détecteur automatique. Une validation n'est considérée que dans le quorum qui fait confiance à cette personne.{% else %}Not an automatic detector. A validation is only considered inside the quorum that trusts that person.{% endif %}</p>
+<div class="aside-actions">
+  <a class="btn btn-ghost btn-sm" href="{{ hp }}/demo">{% if lang == 'fr' %}Déposer autre chose{% else %}Submit something else{% endif %}</a>
+</div>
+{% endblock %}

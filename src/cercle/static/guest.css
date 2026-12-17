@@ -1,0 +1,12 @@
+/* The page a guest opens from its link: one claim, one button. */
+.guest .guest-list{display:grid;gap:var(--s-5);margin-top:var(--s-6);max-width:720px}
+.guest .guest-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-6);box-shadow:var(--sh-1)}
+.guest .guest-item .who{margin:0 0 var(--s-3);color:var(--muted);font-size:var(--fs-small)}
+.guest .guest-item h2{margin:0 0 var(--s-3);font-size:1.5rem;line-height:1.25}
+.guest .guest-item .text{margin:0 0 var(--s-5);color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.guest .guest-item .act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4);margin:0}
+.guest .guest-item .ok{font-weight:600;color:var(--accent)}
+.guest .guest-key{margin-top:var(--s-8);max-width:720px;color:var(--muted);font-size:var(--fs-small)}
+.guest .guest-key summary{cursor:pointer}
+.guest .guest-key .cta{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-4) 0}
+.guest .guest-key-out{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r-lg);padding:var(--s-5);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros.html" import seal, media %}
+{% block title %}Fil · Tinab{% endblock %}
+{% block body %}
+<h1>Affirmations</h1>
+<p class="meta">Chaque carte est une affirmation. On dit si on est d'accord.
+  Assez de personnes d'accord dans le quorum, ou pas encore tranché.</p>
+<div class="feed">
+  {% if not items %}
+  <p class="empty">Aucun objet pour l’instant. <a href="{{ prefix }}/publish">Déposez le premier</a>.</p>
+  {% endif %}
+  {% for item in items %}
+  <article class="card">
+    <div>
+      <div class="kind">{{ item.kind }} · {{ item.created }}</div>
+      <a class="title" href="{{ prefix }}/item/{{ item.id }}">{{ item.title }}</a>
+      <p>{{ item.body[:220] }}{% if item.body|length > 220 %}…{% endif %}</p>
+    </div>
+    {{ seal(item.status, actor.id if actor else none) }}
+    {{ media(item, prefix) }}
+    <div class="counts">
+      validations {{ item.status.voted_authentic }}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{% if lang == 'fr' %}Introuvable · Tinab{% else %}Not found · Tinab{% endif %}{% endblock %}
+{% block body %}
+<section class="hero">
+  {% if no_such_page %}
+  <h1>{% if lang == 'fr' %}Rien à cette adresse{% else %}Nothing at this address{% endif %}</h1>
+  <p class="lead">{% if lang == 'fr' %}Cette page n’existe pas, ou n’existe plus. Le menu ci-dessus mène aux pages d’aujourd’hui.{% else %}This page does not exist, or no longer does. The menu above leads to the pages of today.{% endif %}</p>
+  {% else %}
+  <h1>{% if lang == 'fr' %}Objet introuvable{% else %}Nothing at this address{% endif %}</h1>
+  <p class="lead">{% if lang == 'fr' %}Pas de fiche à cet identifiant.{% else %}No item at this id.{% endif %}</p>
+  {% endif %}
+  <p class="cta"><a class="btn btn-ghost" href="{{ hp }}/">{% if lang == 'fr' %}Retour à l’accueil{% else %}Back home{% endif %}</a></p>
+</section>
+{% endblock %}

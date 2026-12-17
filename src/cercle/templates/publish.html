@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Déposer · Tinab{% endblock %}
+{% block body %}
+<h1>Déposer un objet</h1>
+<p>Une photo, une vidéo, un document ou une simple affirmation.
+  L’empreinte du fichier devient son identité. Ensuite les personnes du quorum disent si elles sont d'accord.</p>
+<form method="post" action="{{ prefix }}/publish" enctype="multipart/form-data">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="kind">Type</label>
+  <select id="kind" name="kind">
+    <option value="claim">Affirmation</option>
+    <option value="photo">Photo</option>
+    <option value="document">Document</option>
+    <option value="video">Vidéo</option>
+  </select>
+  <label for="title">Titre</label>
+  <input id="title" name="title" type="text" required maxlength="200">
+  <label for="body">Contexte — d’où ça vient, pourquoi on devrait y croire</label>
+  <textarea id="body" name="body"></textarea>
+  <label for="media">Fichier (optionnel)</label>
+  <input id="media" name="media" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.mp4,.webm,.txt">
+  <p class="meta">Pas de SVG ni de HTML — un fichier scriptable ne doit pas passer pour une preuve.</p>
+  <div class="actions">
+    <button type="submit">Soumettre au réseau</button>
+    <a class="btn ghost" href="{{ prefix }}/">Annuler</a>
+  </div>
+</form>
+{% endblock %}
