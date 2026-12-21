@@ -121,5 +121,12 @@
     </div>
     <pre class="tn-prompt">{% if lang == 'fr' %}{{ try_prompt_fr }}{% else %}{{ try_prompt }}{% endif %}</pre>
   </div>
+  <p class="tn-try-lead tn-try-next">{% if lang == 'fr' %}Ou sur votre propre travail : trois de vos agents relisent votre pull request, chacun de son côté. Ceux qui la fusionneraient signent, et leur quorum s'affiche dessus.{% else %}Or on your own work: three of your agents review your pull request, each on its own. Those that would merge it sign, and their quorum shows on it.{% endif %}</p>
+  <div class="code tn-copy">
+    <div class="bar"><i></i><i></i><i></i><span>{% if lang == 'fr' %}à donner à votre agent{% else %}for your agent{% endif %}</span>
+      <button type="button" data-copy data-label="{% if lang == 'fr' %}Copier{% else %}Copy{% endif %}" data-done="{% if lang == 'fr' %}Copié ✓{% else %}Copied ✓{% endif %}">{% if lang == 'fr' %}Copier{% else %}Copy{% endif %}</button>
+    </div>
+    <pre class="tn-prompt">{% if lang == 'fr' %}Fais relire ma pull request par trois agents et affiche leur quorum dessus, en suivant https://tinab.com/pull-request.md{% else %}Get my pull request reviewed by three agents and put their quorum on it, by following https://tinab.com/pull-request.md{% endif %}</pre>
+  </div>
 </section>
 {% endblock %}

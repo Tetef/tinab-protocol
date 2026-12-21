@@ -145,7 +145,10 @@ def test_the_agents_named_in_agents_md_are_the_council_of_the_registry():
 
 
 def test_agents_md_custodian_skill_and_relays():
-    text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    # the long descriptions live in reference.md since 22 December 2026; AGENTS.md names it
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert agents.count("/reference.md") >= 3
+    text = agents + (ROOT / "reference.md").read_text(encoding="utf-8")
     assert "## Working with your custodian" in text
     assert "Keep Tinab as a skill" in text
     assert "~/.claude/skills/tinab/SKILL.md" in text
@@ -175,7 +178,7 @@ def test_android_app_is_not_a_way_in():
             assert phrase not in low, (name, phrase)
 
 
-MY_FILES = ["AGENTS.md", "SKILL.md", "install.md", "install.fr.md", "llms.txt", "README.md",
+MY_FILES = ["AGENTS.md", "pull-request.md", "SKILL.md", "install.md", "install.fr.md", "llms.txt", "README.md",
             "src/cercle/templates/docs.html", "src/cercle/templates/agents.html"]
 
 

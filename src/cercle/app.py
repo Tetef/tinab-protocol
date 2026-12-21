@@ -194,6 +194,8 @@ _LOCALE_BLOCK = (
     "/agents.md",
     "/SKILL.md",
     "/skill.md",
+    "/pull-request.md",
+    "/reference.md",
     "/mcp",
     "/server.json",
     "/openapi.json",
@@ -209,7 +211,7 @@ _LOCALE_BLOCK = (
 
 
 def _locale_blocked(bare: str) -> bool:
-    if bare == "/api" or bare.startswith("/api/"):
+    if bare == "/api" or bare.startswith(("/api/", "/badge/")):
         return True
     if bare.startswith(("/static/", "/media/", "/fonts/", "/hello/")):
         return True
@@ -352,12 +354,51 @@ def usage_origin(request: Request):
     return {"counted": not usagecount.ours("", _origin(request), usagecount.load_exclusions())}
 
 
+# Caps for all callers together. The limits per address do not see a crowd of distinct
+# addresses (after a post on a network of agents, say): these keep what such a crowd can
+# write under what this small server holds. Only writes to the public doors are counted
+# (API, MCP, trial page); reads are not capped here.
+RELAY_WRITES_PER_MINUTE = 120
+RELAY_WRITES_PER_HOUR = 2000
+_CAPPED_WRITE_PATHS = ("/api/", "/mcp", "/demo")
+
+
+def _relay_busy(request: Request) -> JSONResponse | None:
+    if request.method not in ("POST", "PUT", "PATCH", "DELETE"):
+        return None
+    path = request.url.path
+    if PREFIX and path.startswith(PREFIX + "/"):
+        path = path[len(PREFIX):]
+    if not path.startswith(_CAPPED_WRITE_PATHS):
+        return None
+    from cercle.api import limiter
+
+    for key, limit, window, when in (
+        ("relay:writes:minute", RELAY_WRITES_PER_MINUTE, 60.0, "in a minute"),
+        ("relay:writes:hour", RELAY_WRITES_PER_HOUR, 3600.0, "in a few minutes"),
+    ):
+        if not limiter.allow(key, limit, window):
+            return JSONResponse(
+                {
+                    "error": "rate_limited",
+                    "scope": "relay",
+                    "hint": f"The relay is busy: it takes at most {RELAY_WRITES_PER_MINUTE} writes a "
+                    f"minute and {RELAY_WRITES_PER_HOUR} an hour from all callers together. Nothing "
+                    f"was recorded; send the same request again {when}.",
+                },
+                status_code=429,
+                headers={"Retry-After": "60" if window == 60.0 else "600"},
+            )
+    return None
+
+
 @app.middleware("http")
 async def _boot(request: Request, call_next):
     _apply_locale(request)
     store()
     REQUEST_ORIGIN.set(_origin(request))
-    resp = await call_next(request)
+    busy = _relay_busy(request)
+    resp = busy if busy is not None else await call_next(request)
     if not resp.headers.get("content-security-policy"):
         resp.headers["Content-Security-Policy"] = _CSP
     resp.headers.setdefault("X-Frame-Options", "DENY")
@@ -951,6 +992,31 @@ def agents_md() -> Response:
 def skill_md() -> Response:
     """Tinab as a skill an agent can keep: when to use it in a swarm, and how."""
     return _md_file("SKILL.md")
+
+
+@app.get((PREFIX or "") + "/pull-request.md")
+def pull_request_md() -> Response:
+    """The recipe for one person alone: three agents of theirs review a pull request and sign."""
+    return _md_file("pull-request.md")
+
+
+@app.get((PREFIX or "") + "/reference.md")
+def reference_md() -> Response:
+    """What was at the end of AGENTS.md: explorer fields, several relays, libraries, earlier formats."""
+    return _md_file("reference.md")
+
+
+@app.get((PREFIX or "") + "/badge/{obj}.svg")
+def quorum_badge(obj: str) -> Response:
+    """The state of a claim, read with the quorum its author signed, as an image for a pull request."""
+    from cercle import badge, explorer
+
+    found = explorer.claim(store(), obj) if re.fullmatch(r"[0-9a-f]{64}", obj) else None
+    if found is None:
+        return Response("unknown claim", status_code=404, media_type="text/plain")
+    # A minute: the image proxies of code hosts keep a picture for as long as they are told to.
+    return Response(badge.svg(*badge.words(found)), media_type="image/svg+xml",
+                    headers={"Cache-Control": "public, max-age=60"})
 
 
 @app.get((PREFIX or "") + "/llms.txt")
@@ -1706,6 +1772,18 @@ if PREFIX:
     @app.get("/skill.md")
     def skill_md_root() -> Response:
         return _md_file("SKILL.md")
+
+    @app.get("/pull-request.md")
+    def pull_request_md_root() -> Response:
+        return pull_request_md()
+
+    @app.get("/reference.md")
+    def reference_md_root() -> Response:
+        return reference_md()
+
+    @app.get("/badge/{obj}.svg")
+    def quorum_badge_root(obj: str) -> Response:
+        return quorum_badge(obj)
 
     @app.get("/llms.txt")
     def llms_txt_root() -> Response:

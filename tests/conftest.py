@@ -48,3 +48,16 @@ def _withdrawn_routes_back(request):
         yield
     finally:
         swap(saved)
+
+
+# --- the caps for all callers together --------------------------------------------------------
+# The whole suite writes thousands of times from one process: under the relay's caps a minute and
+# an hour (cercle/app.py), it would stop on 429 halfway. tests/test_relay_cap.py checks the caps.
+@pytest.fixture(autouse=True)
+def _relay_caps_lifted(request, monkeypatch):
+    if request.module.__name__ != "test_relay_cap":
+        from cercle import app as appmod
+
+        monkeypatch.setattr(appmod, "RELAY_WRITES_PER_MINUTE", 10**9)
+        monkeypatch.setattr(appmod, "RELAY_WRITES_PER_HOUR", 10**9)
+    yield

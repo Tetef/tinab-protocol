@@ -15,6 +15,7 @@ MCP (streamable HTTP): https://tinab.com/mcp
 Full recipe: https://tinab.com/AGENTS.md
 Connect a client: https://tinab.com/install.md
 Short index: https://tinab.com/llms.txt
+A quorum on a pull request (three agents review, a badge shows it): https://tinab.com/pull-request.md
 
 ## When to use it
 
